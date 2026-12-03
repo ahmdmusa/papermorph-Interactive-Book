@@ -1,0 +1,11 @@
+/* This book's own settings — bright pure-white Apple style, after the
+   upstream book.css template. The engine files next to this one are the
+   same in every book; this file is this book's. */
+:root {
+  --page: #ffffff; --board: #ffffff; --panel: #ffffff; --edge: #e5e5ea;
+  --chalk: #1d1d1f; --dim: #6e6e73; --faint: #aeaeb2;
+  --task: #0071e3; --quiz: #0071e3; --good: #1d9e57; --bad: #d92d20;
+  --on-fill: #ffffff; --vignette: rgba(0, 0, 0, .04); color-scheme: light;
+  --rule: #f5f5f7; --track: #f5f5f7; --track-ask: #e8f2fd;
+  --bar-edge: #e5e5ea; --hover: #f5f5f7; --veil: #ffffff;
+}
