@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Switch and the LED — How a Switch Works</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: "The Switch and the LED", minutes: 15 };
+const BEATS = [
+  ['intro', 'Title', (m, D) => {
+    const p = panel(0);
+    show(T(p, "The Switch and the LED", { x: 800, y: 400, size: 84, weight: 600, anchor: 'middle', o: 0 }), .4, .8);
+    show(T(p, "Lesson 1 · 15 min", { x: 800, y: 500, size: 34, fill: COL.dim, anchor: 'middle', o: 0 }), .8, .6);
+  }, { dur: 6 }],
+  ['s1', "A circuit needs a complete path", (m, D) => {
+    const p = panel(0);
+    header(p, "A circuit needs a complete path", .2);
+    show(T(p, "A closed circuit is a complete loop: current flows from", { x: 800, y: 300, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "the battery, through the switch and the LED, and back to", { x: 800, y: 354, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "the battery. The LED lights up. An open circuit has a", { x: 800, y: 408, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "break in the loop. No current flows, and the LED stays", { x: 800, y: 462, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "off.", { x: 800, y: 516, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "شرح مبسط بالعربي", { x: 800, y: 580, size: 26, fill: COL.dim, anchor: 'middle', o: 0 }), .6, .6);
+    show(T(p, "الدايرة المقفولة يعني الطريق كامل من البطارية للّيد", { x: 800, y: 634, size: 30, anchor: 'middle', o: 0 }), .8, .6);
+    show(T(p, "ويرجع تاني، فالتيار يمشي واللمبة تنور. الدايرة", { x: 800, y: 682, size: 30, anchor: 'middle', o: 0 }), .8, .6);
+    show(T(p, "المفتوحة يعني فيه قطع في الطريق، فمفيش تيار واللمبة", { x: 800, y: 730, size: 30, anchor: 'middle', o: 0 }), .8, .6);
+  }, { dur: 10 }],
+  ['s2', "Try it: the AND gate", (m, D) => {
+    const p = panel(0);
+    header(p, "Try it: the AND gate", .2);
+    show(T(p, "Think of two switches in series as an AND gate: the LED", { x: 800, y: 300, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "only lights when both switches are closed.", { x: 800, y: 354, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+  }, { dur: 10 }],
+  ['q-gate2', "AND gate — quick check", () => {}, { dur: 120, ask: done => quiz(BAND, [
+      { id: "c1-g2-1", prompt: ["AND gate: A = 0, B = 0 — what is Y?"], build: choice(["0", "1"], 0, "From the AND truth table: A = 0, B = 0 gives Y = 0.", ["Check the AND truth-table row for A = 0, B = 0.", "Check the AND truth-table row for A = 0, B = 0."]) },
+      { id: "c1-g2-2", prompt: ["AND gate: A = 0, B = 1 — what is Y?"], build: choice(["0", "1"], 0, "From the AND truth table: A = 0, B = 1 gives Y = 0.", ["Check the AND truth-table row for A = 0, B = 1.", "Check the AND truth-table row for A = 0, B = 1."]) },
+      { id: "c1-g2-3", prompt: ["AND gate: A = 1, B = 0 — what is Y?"], build: choice(["0", "1"], 0, "From the AND truth table: A = 1, B = 0 gives Y = 0.", ["Check the AND truth-table row for A = 1, B = 0.", "Check the AND truth-table row for A = 1, B = 0."]) },
+      { id: "c1-g2-4", prompt: ["AND gate: A = 1, B = 1 — what is Y?"], build: choice(["0", "1"], 1, "From the AND truth table: A = 1, B = 1 gives Y = 1.", ["Check the AND truth-table row for A = 1, B = 1.", "Check the AND truth-table row for A = 1, B = 1."]) }
+    ], done) }],
+  ['s3', "Ohm's Law in one minute", (m, D) => {
+    const p = panel(0);
+    header(p, "Ohm's Law in one minute", .2);
+    show(T(p, "Current depends on voltage and resistance: I = V ÷ R .", { x: 800, y: 300, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "More voltage, more current. More resistance, less current.", { x: 800, y: 354, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+  }, { dur: 10 }],
+  ['q-ohm3', "Ohm's Law — quick check", () => {}, { dur: 120, ask: done => quiz(BAND, [
+      { id: "c1-ohm1", prompt: ["A 5 V battery drives a 1000 Ω resistor. What is the current?"], build: choice(["5 mA", "50 mA", "0.5 mA"], 0, "I = V ÷ R = 5 ÷ 1000 = 0.005 A = 5 mA.", ["Not quite — check the lesson above.", "Not quite — check the lesson above.", "Not quite — check the lesson above."]) },
+      { id: "c1-ohm2", prompt: ["A 9 V battery drives a 3000 Ω resistor. What is the current?"], build: choice(["3 mA", "30 mA", "0.3 mA"], 0, "I = V ÷ R = 9 ÷ 3000 = 0.003 A = 3 mA.", ["Not quite — check the lesson above.", "Not quite — check the lesson above.", "Not quite — check the lesson above."]) }
+    ], done) }],
+  ['q-final', "Check yourself", () => {}, { dur: 180, ask: done => quiz(BAND, [
+      { id: "c1-q1", prompt: ["What happens in an open circuit?"], build: choice(["Current flows normally", "No current flows", "The LED gets brighter", "The battery charges"], 1, "An open circuit has a break in the loop, so no current can flow.", ["Not quite. An open circuit has a break in the loop, so no current can flow.", "Not quite. An open circuit has a break in the loop, so no current can flow.", "Not quite. An open circuit has a break in the loop, so no current can flow.", "Not quite. An open circuit has a break in the loop, so no current can flow."]) },
+      { id: "c1-q2", prompt: ["A 5 V battery drives a 1000 Ω resistor. What is the current?"], build: choice(["5 A", "0.5 A", "0.005 A (5 mA)", "5000 A"], 2, "I = V ÷ R = 5 ÷ 1000 = 0.005 A = 5 mA.", ["Not quite. I = V ÷ R = 5 ÷ 1000 = 0.005 A = 5 mA.", "Not quite. I = V ÷ R = 5 ÷ 1000 = 0.005 A = 5 mA.", "Not quite. I = V ÷ R = 5 ÷ 1000 = 0.005 A = 5 mA.", "Not quite. I = V ÷ R = 5 ÷ 1000 = 0.005 A = 5 mA."]) }
+    ], done) }],
+  ['wrap', "Takeaways", (m, D) => {
+    const p = panel(0);
+    header(p, "Takeaways", .2);
+    show(T(p, "Explain what a closed circuit is Predict what happens when", { x: 800, y: 300, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+    show(T(p, "a switch opens or closes", { x: 800, y: 354, size: 32, anchor: 'middle', o: 0 }), .4, .6);
+  }, { dur: 6 }]
+];
+boot();
+</script>
+</body>
+</html>
