@@ -1,0 +1,113 @@
+/* Papermorph — Apple-style white theme.
+   Mobile guardrails (from the Papermorph QA notes):
+   everything is border-box, max-width 100%, tables scroll inside
+   their own wrapper, long words wrap instead of widening the page. */
+:root{
+  --bg:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea;
+  --accent:#0071e3; --accent-soft:#e8f2fd; --green:#1d9e57; --red:#d92d20;
+  --amber:#b54708; --card:#fbfbfd; --radius:18px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+img,svg,video,table{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px;width:100%}
+header.hero{padding:56px 0 8px;text-align:center}
+header.hero .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+header.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em}
+header.hero p.sub{color:var(--muted);font-size:18px;margin:0 auto;max-width:640px}
+.progress{height:6px;background:#f0f0f2;border-radius:99px;margin:28px 0 8px;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);width:0%;border-radius:99px;transition:width .4s}
+.progress-label{font-size:13px;color:var(--muted);text-align:center}
+nav.lessons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+nav.lessons a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:99px;
+  color:var(--ink);font-size:14px;background:#fff}
+nav.lessons a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;margin:28px 0;overflow-wrap:break-word}
+section.lesson h2{font-size:26px;letter-spacing:-.01em;margin:0 0 4px}
+section.lesson h3{font-size:19px;margin:26px 0 8px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+h1,h2,h3,h4{overflow-wrap:break-word}
+p,li{overflow-wrap:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#f5f5f7;
+  padding:2px 6px;border-radius:6px;overflow-wrap:break-word}
+pre{white-space:pre-wrap;word-break:break-word;background:#f5f5f7;border-radius:12px;padding:16px;overflow-x:auto}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:320px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f5f5f7;font-weight:600}
+tr:last-child td{border-bottom:none}
+tr.hl td{background:var(--accent-soft)}
+/* Arabic explanation — the collapsible dropdown */
+details.ar{border:1px solid var(--line);border-radius:14px;background:#fff;margin:16px 0;overflow:hidden}
+details.ar summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none}
+details.ar summary::-webkit-details-marker{display:none}
+details.ar summary::after{content:"▾";float:left;color:var(--muted)}
+details.ar[open ] summary::after{content:"▴"}
+details.ar .ar-body{padding:0 16px 16px;direction:rtl;text-align:right;line-height:1.9;color:#333}
+/* Safety / note boxes */
+.alert{border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+.alert.red{background:#fef3f2;border:1px solid #fecdca;color:#7a271a}
+.alert.blue{background:var(--accent-soft);border:1px solid #bcd8f5;color:#0b4a8f}
+.alert.green{background:#ecfdf3;border:1px solid #a6f4c5;color:#05603a}
+/* Labs */
+.lab{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:20px;margin:20px 0}
+.lab h4{margin:0 0 4px;font-size:17px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.lab .views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lab .views button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;
+  font-size:14px;cursor:pointer;font-family:var(--font)}
+.lab .views button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lab svg{display:block;width:100%;height:auto}
+.btn{border:none;border-radius:99px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer;
+  font-family:var(--font);background:var(--accent);color:#fff}
+.btn.ghost{background:#f5f5f7;color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.switch,.dip{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:6px}
+.switch button,.dip button{width:64px;height:34px;border-radius:99px;border:1px solid var(--line);
+  background:#e5e5ea;cursor:pointer;position:relative;font-family:var(--font)}
+.switch button::after,.dip button::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .2s}
+.switch button.on,.dip button.on{background:var(--green)}
+.switch button.on::after,.dip button.on::after{right:33px}
+.led{width:34px;height:34px;border-radius:50%;background:#e5e5ea;border:2px solid #d1d1d6;display:inline-block}
+.led.on{background:#ff3b30;box-shadow:0 0 18px 4px rgba(255,59,48,.55)}
+.led.on.green{background:#30d158;box-shadow:0 0 18px 4px rgba(48,209,88,.5)}
+.led.on.amber{background:#ff9f0a;box-shadow:0 0 18px 4px rgba(255,159,10,.5)}
+.led.on.blue{background:#0a84ff;box-shadow:0 0 18px 4px rgba(10,132,255,.5)}
+.readout{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f5f5f7;border-radius:10px;
+  padding:10px 12px;font-size:15px;margin:10px 0;overflow-wrap:break-word}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text],input[type=number],select{font-family:var(--font);font-size:16px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;max-width:100%;background:#fff}
+label.field{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+/* Quiz */
+.quiz{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.q{margin:16px 0}
+.q p{font-weight:600;margin:0 0 8px}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:right;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:11px 14px;font-size:15px;cursor:pointer;font-family:var(--font)}
+.q .opts button.right{border-color:var(--green);background:#ecfdf3}
+.q .opts button.wrong{border-color:var(--red);background:#fef3f2}
+.q .fb{font-size:14px;margin-top:8px;min-height:1.2em}
+.q .fb.ok{color:var(--green)}
+.q .fb.no{color:var(--red)}
+.score{font-weight:700;margin-top:12px}
+details.ans{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+details.ans summary{cursor:pointer;padding:12px 14px;font-weight:600}
+details.ans .ans-body{padding:0 14px 14px;color:#333}
+.glossary input{width:100%;margin:12px 0}
+.glossary dt{font-weight:700;margin-top:10px}
+.glossary dd{margin:0 0 6px;color:#333}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:48px}
+@media (max-width:480px){
+  body{font-size:16px}
+  section.lesson{padding:20px 16px}
+  .wrap{padding:0 14px 64px}
+}
