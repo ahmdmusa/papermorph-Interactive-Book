@@ -1,0 +1,94 @@
+# Papermorph — Interactive Book
+
+Turn **any book** into an **interactive book** — the same kind of book students actually open on their phones: clean bright-white Apple-style design, Arabic explanations in collapsible dropdowns, hands-on labs (logic-gate simulators, Ohm's-law calculator, number-system converter), quizzes with instant feedback, and a searchable glossary. One single `.html` file, works fully offline.
+
+> Papermorph = "paper that morphs". Write your book once as a simple `book.json`, run one command, get an interactive book.
+
+## Live examples
+
+| Book | Open it |
+|---|---|
+| **Unit 3 — Digital Systems Essentials: Interactive Theory Book** | [examples/unit-3-theory/](examples/unit-3-theory/) |
+| **Unit 3 — Practical & Training Interactive Book** (11 lab sessions + smart-room alarm project) | [examples/unit-3-practical-training/](examples/unit-3-practical-training/) |
+| Demo book built from `papermorph/example-book.json` (single file) | [example-book.html](example-book.html) |
+| Same demo book, built as a **full Papermorph book on the real engine** | [books/demo-switch/](books/demo-switch/) |
+
+The Unit 3 books are finished, display-only examples — open the HTML to view them.
+
+If GitHub Pages is enabled on this repo, the same examples open at `https://ahmdmusa.github.io/papermorph/`.
+
+## Make your own book in 3 steps
+
+```bash
+# 1. Copy the example and edit it (title, lessons, sections, quiz)
+cp papermorph/example-book.json my-book.json
+
+# 2a. Build it as ONE self-contained HTML file, no internet needed
+python3 papermorph/build.py my-book.json
+
+# 2b. …or build it as a full Papermorph book on the real engine:
+#     animated SVG-stage chapters with beats, quick checks and a contents
+#     page — the same format as papermorph.diamonddoge.org
+python3 papermorph/build.py my-book.json --papermorph books/my-book
+
+# 3. Open my-book.html (or books/my-book/index.html) in any browser,
+#    or share it (Drive, GitHub Pages, …)
+```
+
+No install, no dependencies — Python 3 only. Full guide: [docs/how-to-make-your-own-book.md](docs/how-to-make-your-own-book.md). Field reference: [docs/book-json-reference.md](docs/book-json-reference.md) and the JSON Schema in [papermorph/book.schema.json](papermorph/book.schema.json).
+
+## The engine
+
+This repo is a **modified clone of Papermorph** ([DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph), MIT) with the **full engine** vendored in [`engine/`](engine/) — the real player: 1600×900 SVG stage, beats timeline, drawing API, question types (`choice`, `blanks`, `tap`, `grid`, …), player bar, captions, progress. It is pinned to upstream `engine-v2.16` (verified byte-identical to `main` on 3 Dec 2026); see [`engine/README.md`](engine/README.md) for attribution and the "never edit by hand" rule.
+
+Two ways to build on it:
+
+- **Single-file mode** (`build.py book.json`): one `.html` with Papermorph's own generic components inlined — fastest way to share a book anywhere.
+- **Papermorph mode** (`build.py book.json --papermorph books/<slug>`): a real Papermorph book — `index.html` contents page (`Contents.book`), a `lib/` copy of the engine with a bright-white Apple-style `book.css`, and one `chNN/index.html` chapter per lesson. Beats are silent (`{ dur }`) so **no MP3 narration is needed**; narration can be added later with upstream `tts.py` (Edge TTS, free). A generated example lives in [`books/demo-switch/`](books/demo-switch/).
+
+## What a book can contain
+
+- **Lessons** with objectives, time, and a "I finished this lesson" checkbox — progress is saved on the reader's device and shown as a progress bar.
+- **Sections**: text (the book's language, e.g. English), tables, safety notes.
+- **شرح مبسط بالعربي** — simple Arabic explanations inside a collapsible dropdown (`"arabic"` field), so the book language stays untouched.
+- **Labs** (no code needed, just one field):
+  - `lab_gate` — interactive AND / OR / NOT / NAND / NOR / XOR / XNOR simulator with a live truth table.
+  - `lab_ohm` — Ohm's-law calculator with sliders (V, R → I, P).
+  - `lab_converter` — decimal ↔ binary ↔ hexadecimal converter.
+- **Quiz** per lesson with instant feedback, explanation, and a live score.
+- **Glossary** with live search.
+
+## Design rules (baked into the template)
+
+- Bright pure-white, Apple-style: white background, near-black text, one restrained blue accent, generous whitespace.
+- **No logos, no clutter** — clean and organised.
+- **Mobile-first**: everything fits a 360 px phone screen. Tables scroll inside their own box, long words wrap, nothing overflows horizontally. See `papermorph/papermorph.css`.
+- Single file output: CSS and JS are inlined, so the book works offline from a laptop, a phone, or a shared Drive link.
+
+## Repo layout
+
+```
+papermorph/
+  build.py            # the generator: book.json -> single .html, or --papermorph -> full engine book
+  papermorph.css      # Apple-white theme + mobile guardrails (single-file mode)
+  papermorph.js       # generic interactive components (data-attribute driven)
+  book.schema.json    # JSON Schema for book.json
+  example-book.json   # tiny demo book: "How a Switch Works"
+engine/               # the full upstream Papermorph engine, vendored verbatim (MIT, DozenTwelve)
+books/
+  demo-switch/        # the demo book built in Papermorph format (contents + ch01 + lib/)
+examples/              # finished books, display-only (HTML)
+  unit-3-theory/                  # Unit 3 — theory book
+  unit-3-practical-training/      # Unit 3 — practical + training book
+docs/
+  how-to-make-your-own-book.md    # step-by-step guide for students
+  book-json-reference.md          # every field, with examples
+```
+
+## Contributing
+
+Found a bug, or want a new lab type (e.g. a resistor colour-code decoder, a breadboard view)? Open an issue or a pull request — the labs in `papermorph.js` are small self-contained blocks, and a new one is usually ~30 lines.
+
+## License
+
+MIT — free for students, teachers, and schools. See [LICENSE](LICENSE).
