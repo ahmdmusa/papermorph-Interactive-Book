@@ -16,6 +16,18 @@ Turn **any book** into an **interactive book** — the same kind of book student
 
 The Unit 3 books are finished, display-only examples — open the HTML to view them.
 
+## See it in action — real experiments from the example books
+
+![OR gate on a Tinkercad-style breadboard, with live truth table](examples/Electronics-practical_STEM-G1/screenshots/04-or-gate-breadboard.png)
+
+![Free-fall animation, mid-fall](examples/Physics_STEM-G1/screenshots/04-free-fall.png)
+
+![Mass vs weight — spring balance on the Moon](examples/Physics_STEM-G1/screenshots/06-mass-weight.png)
+
+![Ohm's Law sliders](examples/Electronics-basics_STEM-G1/screenshots/02-ohms-law.png)
+
+![LED circuit on a Tinkercad-style breadboard](examples/Electronics-practical_STEM-G1/screenshots/03-led-breadboard.png)
+
 If GitHub Pages is enabled on this repo, the same examples open at `https://ahmdmusa.github.io/papermorph/`.
 
 ## Make your own book in 3 steps
