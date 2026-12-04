@@ -46,6 +46,16 @@ Two ways to build on it:
 - **Single-file mode** (`build.py book.json`): one `.html` with Papermorph's own generic components inlined — fastest way to share a book anywhere.
 - **Papermorph mode** (`build.py book.json --papermorph books/<slug>`): a real Papermorph book — `index.html` contents page (`Contents.book`), a `lib/` copy of the engine with a bright-white Apple-style `book.css`, and one `chNN/index.html` chapter per lesson. Beats are silent (`{ dur }`) so **no MP3 narration is needed**; narration can be added later with upstream `tts.py` (Edge TTS, free). A generated example lives in [`books/demo-switch/`](books/demo-switch/).
 
+## The prompt — build a book with an AI
+
+[`PROMPT.md`](PROMPT.md) is the complete specification for turning **any**
+book into an interactive book with this system: every feature, every
+interactive form (gate simulators, schematic/breadboard labs, quizzes,
+worksheets, checklists, test-case builders…), the design and language
+rules, and the verification checklist. Copy the whole file into your AI
+assistant together with the book you want to convert, and it will build
+the book the Papermorph way.
+
 ## What a book can contain
 
 - **Lessons** with objectives, time, and a "I finished this lesson" checkbox — progress is saved on the reader's device and shown as a progress bar.
