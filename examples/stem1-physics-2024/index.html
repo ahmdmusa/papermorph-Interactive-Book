@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Year 1 (STEM) — Interactive Book</title>
+<style>/* Papermorph — Apple-style white theme.
+   Mobile guardrails (from the Papermorph QA notes):
+   everything is border-box, max-width 100%, tables scroll inside
+   their own wrapper, long words wrap instead of widening the page. */
+:root{
+  --bg:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea;
+  --accent:#0071e3; --accent-soft:#e8f2fd; --green:#1d9e57; --red:#d92d20;
+  --amber:#b54708; --card:#fbfbfd; --radius:18px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+img,svg,video,table{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px;width:100%}
+header.hero{padding:56px 0 8px;text-align:center}
+header.hero .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+header.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em}
+header.hero p.sub{color:var(--muted);font-size:18px;margin:0 auto;max-width:640px}
+.progress{height:6px;background:#f0f0f2;border-radius:99px;margin:28px 0 8px;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);width:0%;border-radius:99px;transition:width .4s}
+.progress-label{font-size:13px;color:var(--muted);text-align:center}
+nav.lessons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+nav.lessons a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:99px;
+  color:var(--ink);font-size:14px;background:#fff}
+nav.lessons a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;margin:28px 0;overflow-wrap:break-word}
+section.lesson h2{font-size:26px;letter-spacing:-.01em;margin:0 0 4px}
+section.lesson h3{font-size:19px;margin:26px 0 8px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+h1,h2,h3,h4{overflow-wrap:break-word}
+p,li{overflow-wrap:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#f5f5f7;
+  padding:2px 6px;border-radius:6px;overflow-wrap:break-word}
+pre{white-space:pre-wrap;word-break:break-word;background:#f5f5f7;border-radius:12px;padding:16px;overflow-x:auto}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:320px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f5f5f7;font-weight:600}
+tr:last-child td{border-bottom:none}
+tr.hl td{background:var(--accent-soft)}
+/* Arabic explanation — the collapsible dropdown */
+details.ar{border:1px solid var(--line);border-radius:14px;background:#fff;margin:16px 0;overflow:hidden}
+details.ar summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none}
+details.ar summary::-webkit-details-marker{display:none}
+details.ar summary::after{content:"▾";float:left;color:var(--muted)}
+details.ar[open ] summary::after{content:"▴"}
+details.ar .ar-body{padding:0 16px 16px;direction:rtl;text-align:right;line-height:1.9;color:#333}
+/* Safety / note boxes */
+.alert{border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+.alert.red{background:#fef3f2;border:1px solid #fecdca;color:#7a271a}
+.alert.blue{background:var(--accent-soft);border:1px solid #bcd8f5;color:#0b4a8f}
+.alert.green{background:#ecfdf3;border:1px solid #a6f4c5;color:#05603a}
+/* Labs */
+.lab{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:20px;margin:20px 0}
+.lab h4{margin:0 0 4px;font-size:17px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.lab .views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lab .views button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;
+  font-size:14px;cursor:pointer;font-family:var(--font)}
+.lab .views button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lab svg{display:block;width:100%;height:auto}
+.btn{border:none;border-radius:99px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer;
+  font-family:var(--font);background:var(--accent);color:#fff}
+.btn.ghost{background:#f5f5f7;color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.switch,.dip{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:6px}
+.switch button,.dip button{width:64px;height:34px;border-radius:99px;border:1px solid var(--line);
+  background:#e5e5ea;cursor:pointer;position:relative;font-family:var(--font)}
+.switch button::after,.dip button::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .2s}
+.switch button.on,.dip button.on{background:var(--green)}
+.switch button.on::after,.dip button.on::after{right:33px}
+.led{width:34px;height:34px;border-radius:50%;background:#e5e5ea;border:2px solid #d1d1d6;display:inline-block}
+.led.on{background:#ff3b30;box-shadow:0 0 18px 4px rgba(255,59,48,.55)}
+.led.on.green{background:#30d158;box-shadow:0 0 18px 4px rgba(48,209,88,.5)}
+.led.on.amber{background:#ff9f0a;box-shadow:0 0 18px 4px rgba(255,159,10,.5)}
+.led.on.blue{background:#0a84ff;box-shadow:0 0 18px 4px rgba(10,132,255,.5)}
+.readout{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f5f5f7;border-radius:10px;
+  padding:10px 12px;font-size:15px;margin:10px 0;overflow-wrap:break-word}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text],input[type=number],select{font-family:var(--font);font-size:16px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;max-width:100%;background:#fff}
+label.field{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+/* Quiz */
+.quiz{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.q{margin:16px 0}
+.q p{font-weight:600;margin:0 0 8px}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:right;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:11px 14px;font-size:15px;cursor:pointer;font-family:var(--font)}
+.q .opts button.right{border-color:var(--green);background:#ecfdf3}
+.q .opts button.wrong{border-color:var(--red);background:#fef3f2}
+.q .fb{font-size:14px;margin-top:8px;min-height:1.2em}
+.q .fb.ok{color:var(--green)}
+.q .fb.no{color:var(--red)}
+.score{font-weight:700;margin-top:12px}
+details.ans{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+details.ans summary{cursor:pointer;padding:12px 14px;font-weight:600}
+details.ans .ans-body{padding:0 14px 14px;color:#333}
+.glossary input{width:100%;margin:12px 0}
+.glossary dt{font-weight:700;margin-top:10px}
+.glossary dd{margin:0 0 6px;color:#333}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:48px}
+@media (max-width:480px){
+  body{font-size:16px}
+  section.lesson{padding:20px 16px}
+  .wrap{padding:0 14px 64px}
+}
+
+/* ---- New interactive figures: drawn SVG labs ---- */
+.lab .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.lab .row label{font-size:14px;color:var(--muted)}
+.lab .seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab .seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;
+  font-size:14px;cursor:pointer;font-family:var(--font)}
+.lab .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lab input[type=number]{width:110px}
+.lab svg text{font-family:var(--font)}
+.lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lab .sub{font-size:15px;font-weight:700;margin:16px 0 4px}
+.lab .sub:first-child{margin-top:0}
+@media (max-width:640px){.lab .pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-book="stem1-physics-2024">
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Papermorph · Interactive Book</div>
+  <h1>Physics Year 1 (STEM) — Interactive Book</h1>
+  <p class="sub">Physical Measurements and Motion — based on the 2024 first-term student guide</p>
+  <div class="progress"><div id="progress-bar"></div></div>
+  <div class="progress-label" id="progress-label"></div>
+  <nav class="lessons"><a href="#u1l1-measurements">Lesson 1</a><a href="#u1l2-units">Lesson 2</a><a href="#u1l3-length-time">Lesson 3</a><a href="#u1l4-mass-weight">Lesson 4</a><a href="#u1l5-errors">Lesson 5</a><a href="#u2l1-motion-types">Lesson 6</a><a href="#u2l2-scalar-vector">Lesson 7</a><a href="#u2l3-speed-velocity">Lesson 8</a><a href="#u2l4-acceleration">Lesson 9</a><a href="#u2l5-equations">Lesson 10</a><a href="#u2l6-free-fall">Lesson 11</a></nav>
+  <p style="margin:18px 0 0"><button class="btn" id="download-book" type="button">⬇ Download this book (works offline)</button></p>
+  <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Save the file, then open it in any browser — no internet needed.</p>
+</header>
+<section class="lesson" id="u1l1-measurements"><h2>Lesson 1: Measurements in Physics</h2><p class="meta">15 min · Unit 1 — Physical Measurement</p><ul><li>Explain what measurement means and why units matter</li><li>Name the three elements of a measurement process</li><li>Recall the SI standard units of length, mass and time</li><li>Convert between simple unit systems and interpret SI prefixes</li></ul><h3>Why physics needs measurement</h3>
+<p>Physics affects almost every part of daily life: cars, fast trains, ships, computers, television, telephones, air conditioners and more. A physicist investigates, observes, carries out experiments, records results, and then explains and discusses those results with others.</p><p>To express results precisely, we need mathematics and, above all, <strong>measurement</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الفيزياء موجودة في حياتنا كل يوم: العربيات، القطارات السريعة، السفن، الكمبيوتر، التليفزيون، التليفون، والتكييف. أي باحث لازم يلاحظ، يجرب، يسجل النتائج، وبعدين يشرحها ويناقشها. عشان كده محتاجين نقيس بدقة مش نقول كلام تقريبي.</div></details>
+<h3>What is measurement?</h3>
+<p>Saying that a person’s temperature is <em>high</em> is scientifically unclear. Saying that it is <strong>40 °C</strong> is precise.</p><p><strong>Measurement</strong> is the process of comparing an unknown quantity with another quantity of the same kind, called the <strong>unit of measurement</strong>, to find out how many times the first contains the second.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">قولنا &quot;الحرارة عالية&quot; كلام مش علمي، لكن &quot;الحرارة 40 درجة&quot; واضح. القياس يعني نقارن كمية مجهولة بوحدة من نفس النوع، ونعرف كم مرة الوحدة دي موجودة جوه الكمية.</div></details>
+<div class="alert blue">A measurement needs both a number and a unit. The number 5 alone tells us nothing about mass or length.</div>
+<h3>Elements of the measurement process</h3>
+<p>Every measurement has three main elements:</p><ol><li>The physical quantity to be measured.</li><li>The suitable measuring tool.</li><li>The unit used to express the result.</li></ol>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">أي عملية قياس ليها 3 عناصر: الكمية اللي بنقيسها، الأداة المناسبة، والوحدة اللي بنكتب بيها النتيجة.</div></details>
+<h3>Standards: length, mass and time</h3>
+<p>In mechanics we use three basic quantities: <strong>length (L)</strong>, <strong>mass (M)</strong> and <strong>time (T)</strong>. All other mechanical quantities can be built from these three.</p><p>The fundamental units are one <strong>metre (m)</strong> for length, one <strong>kilogram (kg)</strong> for mass, and one <strong>second (s)</strong> for time. In 1960 an international committee agreed on the <strong>SI</strong> system (Système International).</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الميكانيكا تعتمد على 3 كميات أساسية: الطول والكتلة والزمن. وحداتهم العالمية هي المتر والكيلوجرام والثانية. نظام SI اتفقت عليه لجنة دولية سنة 1960.</div></details>
+<h3>Systems of units around the world</h3>
+<p>Different systems have been used to describe the same fundamental quantities.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">فيه أنظمة مختلفة في العالم بتقيس نفس الكميات الأساسية، زي النظام المتري والإنجليزي والفرنسي.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Fundamental quantity</th><th>Metric (M.K.S)</th><th>British (F.P.S)</th><th>French / Gaussian (C.G.S)</th></tr></thead><tbody><tr><td>Length</td><td>metre (m)</td><td>foot (ft)</td><td>centimetre (cm)</td></tr><tr><td>Mass</td><td>kilogram (kg)</td><td>pound (lb)</td><td>gram (g)</td></tr><tr><td>Time</td><td>second (s)</td><td>second (s)</td><td>second (s)</td></tr></tbody></table></div>
+<h3>Why standard units matter</h3>
+<p>Without units, most everyday operations become meaningless. If we say that the mass of an object is 5, we do not know whether it means grams, kilograms or tonnes. Saying <strong>5 kg</strong> makes the quantity clear.</p><p>Physical relationships can be written as mathematical equations; each equation has a physical meaning.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لو قلنا &quot;الكتلة 5&quot; مش هعرف هل المقصود 5 جرام ولا 5 كيلو ولا 5 طن. لكن &quot;5 كيلوجرام&quot; واضحة. المعادلات الفيزيائية بتختصر العلاقات وبيدي معناها.</div></details>
+<h3>Units of some derived quantities</h3>
+<p>We get the unit of a derived quantity by putting the proper units into its formula. For example, speed is m/s and acceleration is m/s².</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">وحدة الكمية المشتقة بنجيبها من المعادلة: مثلاً السرعة متر/ثانية، والتسارع متر/ثانية².</div></details>
+<div class="table-scroll"><table><thead><tr><th>Physical quantity</th><th>Relationship</th><th>SI unit</th></tr></thead><tbody><tr><td>Area</td><td>length × width</td><td>m²</td></tr><tr><td>Volume</td><td>area × length</td><td>m³</td></tr><tr><td>Density</td><td>mass / volume</td><td>kg/m³</td></tr><tr><td>Force</td><td>mass × acceleration</td><td>kg·m/s² = N (newton)</td></tr><tr><td>Work</td><td>force × distance</td><td>kg·m²/s² = N·m = J (joule)</td></tr></tbody></table></div>
+<h3>Rules when combining quantities</h3>
+<ol><li>To add or subtract two quantities, they must be of the same kind and have the same dimensions. We cannot add a mass to a length.</li><li>If they are the same kind but have different units, convert one unit first.</li><li>Multiplying or dividing quantities of different dimensions gives a new quantity; dividing distance by time gives speed.</li></ol>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لازم نجمع أو نطرح كميات من نفس النوع والبعد. لو الوحدات مختلفة نحول أولاً. ضرب أو قسمة كميات مختلفة بيعطي كمية جديدة، زي المسافة على الزمن بتدي سرعة.</div></details>
+<div class="alert blue">Check dimensions before adding or subtracting. Convert units first when needed.</div>
+<h3>Conversion of units</h3>
+<p>Sometimes we must convert a measurement from one system to another. Useful conversion factors are:</p><ul><li>1 ft = 0.3048 m = 30.48 cm</li><li>1 lb = 0.4536 kg = 453.6 g</li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">أحياناً بنحتاج نحول الوحدة من نظام لنظام: 1 قدم = 0.3048 متر، و1 رطل = 0.4536 كيلوجرام.</div></details>
+<h3>SI prefixes</h3>
+<p>Prefixes let us write very large or very small numbers neatly. Examples: 1 km = 1 × 10³ m, 1 mA = 1 × 10⁻³ A, 3 MJ = 3 × 10⁶ J, 5 µC = 5 × 10⁻⁶ C, 1 fs = 1 × 10⁻¹⁵ s.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">السوابق زي كيلو وميلي ومايكرو بتساعدنا نكتب الأعداد الكبيرة والصغيرة بطريقة مريحة: 1 كيلومتر = 10³ متر، 1 مللي أمبير = 10⁻³ أمبير.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Power of 10</th><th>Prefix</th><th>Power of 10</th><th>Prefix</th></tr></thead><tbody><tr><td>10⁻¹⁸</td><td>atto</td><td>10¹⁸</td><td>exa</td></tr><tr><td>10⁻¹⁵</td><td>femto</td><td>10¹⁵</td><td>peta</td></tr><tr><td>10⁻¹²</td><td>pico</td><td>10¹²</td><td>tera</td></tr><tr><td>10⁻⁹</td><td>nano</td><td>10⁹</td><td>giga</td></tr><tr><td>10⁻⁶</td><td>micro</td><td>10⁶</td><td>mega</td></tr><tr><td>10⁻³</td><td>milli</td><td>10³</td><td>kilo</td></tr><tr><td>10⁻²</td><td>centi</td><td>10²</td><td>hecto</td></tr><tr><td>10⁻¹</td><td>deci</td><td>10¹</td><td>deka</td></tr></tbody></table></div>
+<div class="lab" id="lab1">
+<h4>Try it: SI prefix explorer</h4>
+<p class="hint">Slide along the powers of ten to see each prefix, then convert a length.</p>
+<label class="field">Power of 10: <output id="l1-pow">10&#179;</output></label>
+<input type="range" id="l1-slider" min="-18" max="18" step="3" value="3" aria-label="Power of ten">
+<svg id="l1-ladder" viewBox="0 0 640 78" role="img" aria-label="Powers of ten number line"><line x1="20" y1="30" x2="620" y2="30" stroke="#1d1d1f" stroke-width="2"/><g id="l1-ticks"></g><polygon id="l1-marker" points="0,-8 10,6 -10,6" fill="#0071e3"/><circle id="l1-dot" r="6" fill="#0071e3"/></svg>
+<div class="readout" id="l1-out"></div>
+<label class="field">Convert a length (metres)</label>
+<div class="row"><input type="number" id="l1-val" value="1" step="any" aria-label="Value in metres"><span>m =</span></div>
+<div class="readout" id="l1-conv"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. What is measurement?</p><div class="opts"><button data-correct="1">Comparing an unknown quantity with a unit of the same kind</button><button data-correct="0">Guessing a value</button><button data-correct="0">Using only a clock</button><button data-correct="0">Writing a unit without a number</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Measurement compares an unknown quantity with a standard unit of the same kind.</div></details></div><div class="q"><p>Q2. Which is the SI unit of mass?</p><div class="opts"><button data-correct="0">gram</button><button data-correct="1">kilogram</button><button data-correct="0">pound</button><button data-correct="0">tonne</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">The SI fundamental unit of mass is the kilogram (kg).</div></details></div><div class="q"><p>Q3. Which two quantities can be added directly?</p><div class="opts"><button data-correct="1">5 kg and 3 kg</button><button data-correct="0">5 kg and 3 m</button><button data-correct="0">5 m and 3 s</button><button data-correct="0">5 m² and 3 m³</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Only quantities of the same kind and same unit can be added directly.</div></details></div><div class="q"><p>Q4. How many metres are in one foot?</p><div class="opts"><button data-correct="1">0.3048 m</button><button data-correct="0">3.048 m</button><button data-correct="0">30.48 m</button><button data-correct="0">0.03048 m</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">1 ft = 0.3048 m = 30.48 cm.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u1l1-measurements"> I finished this lesson</label></section>
+<section class="lesson" id="u1l2-units"><h2>Lesson 2: Basic and Derived Units</h2><p class="meta">15 min · Unit 1 — Physical Measurement</p><ul><li>Distinguish fundamental and derived physical quantities</li><li>List the seven fundamental SI quantities and their units</li><li>Give examples of derived units</li><li>Express velocity and acceleration in terms of fundamental quantities</li></ul><h3>Physical quantities around us</h3>
+<p>There are many physical quantities: mass, length, time, speed, acceleration, force, work, charge, current and temperature. Some cannot be derived from others; some are defined in terms of them.</p><p>By international agreement we choose a small number of base quantities and define all others from those standards.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">فيه كميات فيزيائية كتير زي الكتلة والطول والزمن والسرعة والتسارع والقوة والشغل.ukan بعضها أساسي مش ممكن اشتقاقه، وبعضها مشتق منه.</div></details>
+<h3>Fundamental vs derived</h3>
+<p>A <strong>fundamental (basic) quantity</strong> cannot be defined in terms of other physical quantities. Examples: length, time and mass.</p><p>A <strong>derived quantity</strong> is defined in terms of fundamental quantities. Examples: volume, velocity and acceleration.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الكمية الأساسية مش ممكن تعريفها من غير كميات تانية، زي الطول والزمن والكتلة. الكمية المشتقة بتتعرف من الكميات الأساسية، زي الحجم والسرعة والتسارع.</div></details>
+<h3>The seven fundamental SI quantities</h3>
+<p>The SI system was introduced in 1960 by the General Conference of Weights and Measures.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">نظام SI اتقدم سنة 1960 وبيعرف 7 كميات أساسية.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Fundamental quantity</th><th>Symbol</th><th>Unit</th><th>Unit symbol</th></tr></thead><tbody><tr><td>Mass</td><td>m</td><td>kilogram</td><td>kg</td></tr><tr><td>Length</td><td>l</td><td>metre</td><td>m</td></tr><tr><td>Time</td><td>t</td><td>second</td><td>s</td></tr><tr><td>Temperature</td><td>T</td><td>kelvin</td><td>K</td></tr><tr><td>Electric current</td><td>I</td><td>ampere</td><td>A</td></tr><tr><td>Luminous intensity</td><td>Iᵥ</td><td>candela</td><td>cd</td></tr><tr><td>Amount of substance</td><td>n</td><td>mole</td><td>mol</td></tr></tbody></table></div>
+<h3>Derived quantities</h3>
+<p>Many derived units have special names.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">كتير من الكميات المشتقة ليها أسماء خاصة زي نيوجول وواط.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Physical quantity</th><th>Derived unit</th><th>Symbol</th></tr></thead><tbody><tr><td>Force</td><td>newton</td><td>N</td></tr><tr><td>Work / energy</td><td>joule</td><td>J</td></tr><tr><td>Power</td><td>watt</td><td>W</td></tr><tr><td>Electric charge</td><td>coulomb</td><td>C</td></tr><tr><td>Electric potential</td><td>volt</td><td>V</td></tr><tr><td>Electric capacitance</td><td>farad</td><td>F</td></tr><tr><td>Magnetic flux</td><td>weber</td><td>Wb</td></tr></tbody></table></div>
+<h3>Derived units without special names</h3>
+<p>Some derived units have no single special name. Velocity is measured in metre per second (m/s) and acceleration in metre per second squared (m/s²).</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">بعض الوحدات المشتقة مالهاش اسم واحد، فبنكتبها كـ متر/ثانية أو متر/ثانية².</div></details>
+<h3>Building derived quantities</h3>
+<p>Volume of a cuboid = length × width × height, so volume is derived from length.</p><p><code>velocity = distance / time = length / time</code> — the rate of change of distance.</p><p><code>acceleration = velocity / time = length / time²</code> — the rate of change of velocity.</p><p>Most mechanical derived quantities can be written using length, mass and time.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الحجم = الطول × العرض × الارتفاع، يعني مشتق من الطول. السرعة = المسافة/الزمن، والتسارع = السرعة/الزمن. كلهم ممكن التعبير عنهم بالطول والكتلة والزمن.</div></details>
+<div class="alert blue">A definition agreed internationally has the same meaning everywhere in the world.</div>
+<div class="lab" id="lab2">
+<h4>Try it: derived-unit builder</h4>
+<p class="hint">Pick a quantity and watch it being built from length (m), mass (kg) and time (s).</p>
+<div class="seg" id="l2-btns">
+<button data-q="velocity" class="on">Velocity</button><button data-q="acceleration">Acceleration</button><button data-q="force">Force</button><button data-q="work">Work</button><button data-q="area">Area</button><button data-q="volume">Volume</button><button data-q="density">Density</button>
+</div>
+<svg id="l2-svg" viewBox="0 0 640 120" role="img" aria-label="Derived unit builder diagram">
+<rect id="l2-b1" x="20" y="38" width="100" height="44" rx="10" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<text id="l2-t1" x="70" y="66" text-anchor="middle" font-size="18" fill="#1d1d1f">m</text>
+<text id="l2-o1" x="140" y="66" text-anchor="middle" font-size="20" fill="#1d1d1f">&#247;</text>
+<rect id="l2-b2" x="160" y="38" width="100" height="44" rx="10" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<text id="l2-t2" x="210" y="66" text-anchor="middle" font-size="18" fill="#1d1d1f">s</text>
+<text id="l2-o2" x="280" y="66" text-anchor="middle" font-size="20" fill="#1d1d1f"></text>
+<rect id="l2-b3" x="300" y="38" width="100" height="44" rx="10" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<text id="l2-t3" x="350" y="66" text-anchor="middle" font-size="18" fill="#1d1d1f"></text>
+<text x="418" y="66" text-anchor="middle" font-size="22" fill="#1d1d1f">&#8594;</text>
+<rect x="440" y="30" width="180" height="60" rx="10" fill="#ecfdf3" stroke="#1d9e57" stroke-width="2"/>
+<text id="l2-res" x="530" y="58" text-anchor="middle" font-size="17" font-weight="bold" fill="#05603a">m/s</text>
+<text id="l2-name" x="530" y="78" text-anchor="middle" font-size="12" fill="#6e6e73">velocity</text>
+</svg>
+<div class="readout" id="l2-formula">velocity = length &#247; time</div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. Which quantity is fundamental?</p><div class="opts"><button data-correct="1">Length</button><button data-correct="0">Speed</button><button data-correct="0">Force</button><button data-correct="0">Work</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Length is one of the seven fundamental SI quantities.</div></details></div><div class="q"><p>Q2. What is the SI unit of temperature?</p><div class="opts"><button data-correct="0">Celsius</button><button data-correct="1">kelvin</button><button data-correct="0">fahrenheit</button><button data-correct="0">joule</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">The SI fundamental unit of temperature is the kelvin (K).</div></details></div><div class="q"><p>Q3. Velocity is derived from which fundamental quantities?</p><div class="opts"><button data-correct="1">Length and time</button><button data-correct="0">Mass and time</button><button data-correct="0">Mass and length</button><button data-correct="0">Temperature and time</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Velocity = distance / time = length / time.</div></details></div><div class="q"><p>Q4. Which unit is used for force?</p><div class="opts"><button data-correct="0">joule</button><button data-correct="0">watt</button><button data-correct="1">newton</button><button data-correct="0">coulomb</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Force is measured in newtons (N).</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u1l2-units"> I finished this lesson</label></section>
+<section class="lesson" id="u1l3-length-time"><h2>Lesson 3: Length and Time Measurement</h2><p class="meta">20 min · Unit 1 — Physical Measurement</p><ul><li>Choose a suitable instrument for a given length</li><li>Read a vernier caliper and a micrometer</li><li>Identify and correct micrometer zero error</li><li>Compare devices used to measure time</li></ul><h3>Choosing the right tool for length</h3>
+<p>We measure different lengths in different ways: a garden fence is not measured like the thickness of a thin metal sheet. The SI unit of length is the metre, but we must choose a suitable instrument first.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">بنقيس الطول بأدوات مختلفة حسب حجمه: سور الحديقة غير سمك صفيحة معدنية. الوحدة الأساسية هي المتر، بس لازم نختار الأداة المناسبة.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Length to measure</th><th>Suitable instrument</th><th>Accuracy</th></tr></thead><tbody><tr><td>More than 1 m</td><td>Measuring tape</td><td>0.1 cm</td></tr><tr><td>More than 1 cm and less than 1 m</td><td>Ruler (1 m or 0.5 m)</td><td>0.1 cm</td></tr><tr><td>Between 1 cm and 10 cm</td><td>Vernier calipers</td><td>0.01 cm</td></tr><tr><td>Less than 1 cm</td><td>Micrometer</td><td>0.01 mm (0.001 cm)</td></tr></tbody></table></div>
+<h3>Vernier caliper: structure and divisions</h3>
+<p>A caliper has two jaws: one fixed to the main scale and one attached to a sliding vernier scale. The vernier divisions are slightly closer together than the main-scale divisions.</p><p>In the school example, the main scale gives millimetres and each aligned vernier division adds <strong>0.1 mm (0.01 cm)</strong> to the reading.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الفرجار له فكان: ثابت على التدريج الأساسي ومتحرك على تدريج فرنييه. تدريج فرنييه أقرب شوية من التدريج الأساسي، وكل علامة متطابقة بتضيف 0.1 مليمتر.</div></details>
+<h3>Reading a vernier caliper</h3>
+<ol><li>Place the object gently between the jaws.</li><li>Read the main scale just before the vernier zero. Example: 28 mm.</li><li>Find the vernier mark that lines up with a main-scale mark. If it is the sixth line, add 6 × 0.1 = 0.6 mm.</li><li>Total reading: 28 mm + 0.6 mm = <strong>28.6 mm</strong>.</li></ol>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">خطوات القراءة: نحط الجسم برفق، نقرأ التدريج الأساسي قبل صفر فرنييه (مثلاً 28 مم)، nlاقي العلامة المتطابقة (مثلاً السادسة بتضيف 0.6 مم)، والمجموع 28.6 مم.</div></details>
+<div class="alert green">Hold the object gently; do not squash it or strain the jaws.</div>
+<h3>Micrometer: structure and divisions</h3>
+<p>A micrometer measures small distances such as diameter, thickness and dimensions of solid bodies, with accuracy about 0.01 mm.</p><p>Main parts: frame, anvil, barrel, screw, spindle and ratchet stop. The frame is heavy and covered with insulating plastic to reduce heating.</p><p>A drum graduated 0–50 with a screw advance of 0.5 mm, or 0–100 with an advance of 1 mm, gives 0.01 mm per division.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الميكrometer بيقيس أقطار وسمك صغير بدقة 0.01 مم. أجزاؤه: الهيكل، السندان، البرميل، المسمار، المغزل، وحلقة التثبيت. التدريج بيسمح بقراءة 0.01 مم.</div></details>
+<h3>Micrometer zero error</h3>
+<p>Close the jaws and check the zero reading before measuring. If the zero does not match, correct every reading.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">قبل القياس نقفل الفكين ونتأكد إن القراءة صفر. لو في خطأ صفر لازم نعدل كل قراءة.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Case</th><th>What it means</th><th>Correction</th></tr></thead><tbody><tr><td>No zero error</td><td>The closed jaws read exactly zero</td><td>Use the reading as it is</td></tr><tr><td>+0.03 mm</td><td>Positive zero error</td><td>Subtract 0.03 mm from every reading</td></tr><tr><td>−0.04 mm</td><td>Negative zero error</td><td>Add 0.04 mm to every reading</td></tr></tbody></table></div>
+<h3>Reading a micrometer</h3>
+<ol><li>Check the zero error first.</li><li>Hold the object using the ratchet so it is not squashed.</li><li>Read the fixed scale at the edge of the cylinder.</li><li>Read the moving scale mark that matches the horizontal line; each division is 0.01 mm.</li><li>Add the fixed-scale reading to the moving-scale reading and apply the zero correction.</li></ol>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">خطوات القراءة: نفحص خطأ الصفر، نمسك الجسم بالراتشت من غير ضغط، نقرأ التدريج الثابت، ثم المتحرك، ونجمعهم ونعدل خطأ الصفر.</div></details>
+<h3>Time measurement</h3>
+<p>The SI unit of time is the second. We also use years, months, days, hours and minutes. Different watches suit different time intervals.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">وحدة الزمن في SI هي الثانية، وبنستخدم كمان السنة والشهر واليوم والساعة والدقيقة. كل ساعة مناسبة لمدى زمني مختلف.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Device</th><th>Typical use</th><th>Accuracy</th></tr></thead><tbody><tr><td>Atomic watch</td><td>Very short intervals</td><td>about 10⁻¹⁰ s</td></tr><tr><td>Digital stopwatch</td><td>Minutes and seconds</td><td>about ±0.01 s</td></tr><tr><td>Ordinary stopwatch</td><td>Minutes and seconds</td><td>about ±0.1 s</td></tr><tr><td>Hand watch</td><td>Long intervals in h, min, s</td><td>ordinary use</td></tr><tr><td>Pendulum wall clock</td><td>Long intervals in h, min, s</td><td>regular pendulum motion</td></tr></tbody></table></div>
+<h3>Periodic time</h3>
+<p>All these watches depend on a regular repeated event, such as the oscillatory motion of a simple pendulum. The time of one complete vibration is called the <strong>periodic time</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">كل الساعات تعتمد على حدث بيتكرر بانتظام، زي حركة البندول. الزمن اللي تستغرقه الدورة الكاملة اسمه الزمن الدوري.</div></details>
+<div class="lab" id="lab3">
+<h4>Try it: vernier caliper simulator</h4>
+<p class="hint">Move the slider — the vernier jaw slides and the reading updates, just like the book's 28.6&nbsp;mm example.</p>
+<label class="field">Object length: <output id="l3-len">28.6 mm</output></label>
+<input type="range" id="l3-slider" min="20" max="35" step="0.1" value="28.6" aria-label="Vernier reading in millimetres">
+<svg id="l3-svg" viewBox="0 0 640 175" role="img" aria-label="Vernier caliper">
+<rect x="20" y="66" width="600" height="26" fill="#f5f5f7" stroke="#d1d1d6"/>
+<g id="l3-main-ticks"></g>
+<g id="l3-vernier">
+<line x1="0" y1="26" x2="0" y2="132" stroke="#1d1d1f" stroke-width="3"/>
+<rect x="0" y="56" width="135" height="40" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<g id="l3-vernier-ticks"></g>
+</g>
+<rect id="l3-object" x="20" y="112" height="16" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<text x="20" y="152" font-size="12" fill="#6e6e73">Main scale (mm) — vernier line 6 lines up at 28.6 mm</text>
+</svg>
+<div class="readout" id="l3-out"></div>
+<p class="sub">Micrometer with zero error</p>
+<p class="hint">Set a reading, then pick the zero error from the book's table and see the correction.</p>
+<div class="seg" id="l3-zero">
+<button data-z="0.03">Zero error +0.03 mm</button><button data-z="0" class="on">No zero error</button><button data-z="-0.04">Zero error &#8722;0.04 mm</button>
+</div>
+<label class="field">Micrometer reading: <output id="l3-mic-len">5.25 mm</output></label>
+<input type="range" id="l3-mic" min="0" max="10" step="0.01" value="5.25" aria-label="Micrometer reading in millimetres">
+<svg id="l3-mic-svg" viewBox="0 0 640 150" role="img" aria-label="Micrometer">
+<path d="M70 18 H250 V48 H100 V92 H250 V122 H70" fill="none" stroke="#1d1d1f" stroke-width="8" stroke-linejoin="round"/>
+<rect x="252" y="58" width="14" height="24" fill="#1d1d1f"/>
+<rect id="l3-mic-obj" x="266" y="62" height="16" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<rect id="l3-mic-spindle" y="60" height="20" fill="#d1d1d6" stroke="#6e6e73"/>
+<rect x="520" y="52" width="80" height="36" rx="6" fill="#f5f5f7" stroke="#6e6e73"/>
+<g id="l3-drum"></g>
+<line x1="266" y1="36" x2="566" y2="36" stroke="#1d1d1f" stroke-width="2"/>
+<g id="l3-mic-ruler"></g>
+</svg>
+<div class="readout" id="l3-mic-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. Which instrument measures a length below 1 cm with 0.01 mm accuracy?</p><div class="opts"><button data-correct="0">Measuring tape</button><button data-correct="0">Ruler</button><button data-correct="0">Vernier calipers</button><button data-correct="1">Micrometer</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">A micrometer is used for lengths below 1 cm with accuracy about 0.01 mm.</div></details></div><div class="q"><p>Q2. A vernier caliper reads 28 mm on the main scale and the sixth vernier line aligns. What is the reading?</p><div class="opts"><button data-correct="0">28.06 mm</button><button data-correct="1">28.6 mm</button><button data-correct="0">34 mm</button><button data-correct="0">28.1 mm</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">28 mm + (6 × 0.1 mm) = 28.6 mm.</div></details></div><div class="q"><p>Q3. A micrometer has a positive zero error of +0.03 mm. What should you do?</p><div class="opts"><button data-correct="0">Add 0.03 mm to every reading</button><button data-correct="1">Subtract 0.03 mm from every reading</button><button data-correct="0">Ignore it</button><button data-correct="0">Multiply by 0.03</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">A positive zero error makes readings too large, so subtract it.</div></details></div><div class="q"><p>Q4. Which device measures intervals around 10⁻¹⁰ s?</p><div class="opts"><button data-correct="1">Atomic watch</button><button data-correct="0">Ordinary stopwatch</button><button data-correct="0">Hand watch</button><button data-correct="0">Pendulum clock</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Atomic watches are used for extremely short time intervals.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u1l3-length-time"> I finished this lesson</label></section>
+<section class="lesson" id="u1l4-mass-weight"><h2>Lesson 4: Mass and Weight Measurements</h2><p class="meta">15 min · Unit 1 — Physical Measurement</p><ul><li>Define mass and weight in daily life and in physics</li><li>Use the relation Fg = m g</li><li>Explain why mass stays constant while weight changes with location</li><li>Distinguish the instruments used for each quantity</li></ul><h3>Mass and weight in daily life</h3>
+<p>Ancient people used parts of the body and natural events as measuring tools: the arm, hand span and foot for length; sunrise, sunset and moon phases for time. Modern measuring tools developed greatly after the industrial evolution.</p><p>In daily life, <strong>mass</strong> means the quantity of matter in a body, while <strong>weight</strong> means how heavy an object feels.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">القدماء استخدموا الذراع والشبر والقدم لقياس الطول، وطلوع الشمس وغروبها لقياس الزمن. الكتلة في حياتنا يعني كمية المادة، والوزن يعني ثقل الجسم.</div></details>
+<h3>Physics meanings</h3>
+<p>In physics, <strong>mass (m)</strong> is the resistance of an object to a change in its state of motion.</p><p><strong>Weight</strong> is the force of gravity acting on the object: the force with which a body is pulled towards Earth, directed towards the Earth’s centre.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">في الفيزياء الكتلة هي مقاومة الجسم لتغيير حالته الحركية. الوزن هو قوة الجذب الأرضي على الجسم ومتجه نحو مركز الأرض.</div></details>
+<h3>The relation Fg = m g</h3>
+<p><code>Fg = m g</code></p><ul><li><strong>m</strong>: mass of the object</li><li><strong>g</strong>: acceleration due to gravity (free-fall acceleration)</li></ul><p>At the same location, two bodies with the same weight also have the same mass. Weight is directly proportional to mass: a large stone is hard to throw because of its mass and hard to lift because of its weight.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">قانون الوزن: Fg = m g. الوزن طردي مع الكتلة في نفس المكان. الحجر الكبير صعب رميه بسبب كتلته وصعب رفعه بسبب وزنه.</div></details>
+<h3>Mass stays, weight changes</h3>
+<p>The value of g changes slightly from place to place because Earth is not a perfect sphere and because of rotation and orbital motion. Weight therefore changes with location, but mass does not.</p><p>On the Moon, g is about one-sixth of its value on Earth. A 1 kg standard mass still has a mass of 1 kg there, but its weight is one-sixth of its Earth weight.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">قيمة g بتختلف شوية من مكان لآخر، فالوزن بيتغير بس الكتلة ثابتة. على القمر g تساوي سدس قيمتها على الأرض، فوزن الجسم يسدس وزنه هنا لكن كتلته تظل 1 كيلوجرام.</div></details>
+<div class="alert blue">Mass is the same everywhere; weight depends on the local value of g.</div>
+<h3>Mass vs weight</h3>
+<p>They are related but not the same quantity.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الكتلة والوزن مرتبطان لكنهم مش نفس الكمية.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Feature</th><th>Mass</th><th>Weight</th></tr></thead><tbody><tr><td>Type</td><td>Fundamental quantity</td><td>Derived quantity</td></tr><tr><td>Changes with place?</td><td>No</td><td>Yes, with g</td></tr><tr><td>Symbol</td><td>m</td><td>Fg</td></tr><tr><td>SI unit</td><td>kilogram (kg)</td><td>newton (N)</td></tr><tr><td>Instrument</td><td>Beam or digital balance</td><td>Spring balance</td></tr></tbody></table></div>
+<h3>Units and measurement</h3>
+<p>Mass is measured in kilograms (kg). Weight is a vector force measured in newtons (N). An equal-arm balance can compare two weights very precisely and therefore compare masses.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الكتلة بالكيلوجرام والوزن بالنيوتن. الميزان ذو الذراعين يقارن الأوزان بدقة عالية وبكده يقارن الكتل.</div></details>
+<div class="lab" id="lab4">
+<h4>Try it: mass vs weight</h4>
+<p class="hint">Change the mass and the planet — the spring stretches with the weight, but the mass never changes.</p>
+<div class="seg" id="l4-planet">
+<button data-g="9.8" data-name="Earth" class="on">Earth (g = 9.8 m/s&#178;)</button><button data-g="1.6" data-name="Moon">Moon (g = 1.6 m/s&#178;)</button>
+</div>
+<label class="field">Mass: <output id="l4-mass">5 kg</output></label>
+<input type="range" id="l4-slider" min="1" max="10" step="0.5" value="5" aria-label="Mass in kilograms">
+<div class="pair">
+<svg id="l4-spring-svg" viewBox="0 0 320 260" role="img" aria-label="Spring balance">
+<line x1="30" y1="30" x2="30" y2="180" stroke="#d1d1d6" stroke-width="2"/>
+<text x="22" y="34" font-size="11" fill="#6e6e73">0 N</text><text x="22" y="104" font-size="11" fill="#6e6e73">50 N</text><text x="14" y="174" font-size="11" fill="#6e6e73">100 N</text>
+<circle cx="150" cy="18" r="7" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<path id="l4-spring" fill="none" stroke="#0071e3" stroke-width="3"/>
+<polygon id="l4-pointer" points="118,0 132,0 125,10" fill="#d92d20"/>
+<rect id="l4-block" x="115" y="0" width="70" height="44" rx="8" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<text id="l4-block-t" x="150" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d1d1f">5 kg</text>
+<line x1="40" y1="238" x2="300" y2="238" stroke="#1d1d1f" stroke-width="2"/>
+</svg>
+<svg id="l4-beam-svg" viewBox="0 0 320 260" role="img" aria-label="Beam balance">
+<polygon points="160,210 140,240 180,240" fill="#d1d1d6" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="70" y1="80" x2="250" y2="80" stroke="#1d1d1f" stroke-width="4"/>
+<circle cx="160" cy="80" r="6" fill="#1d1d1f"/>
+<line x1="80" y1="80" x2="80" y2="130" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="240" y1="80" x2="240" y2="130" stroke="#1d1d1f" stroke-width="2"/>
+<path d="M55 130 Q80 155 105 130 Z" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="2"/>
+<path d="M215 130 Q240 155 265 130 Z" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="2"/>
+<rect id="l4-beam-m" x="60" y="104" width="40" height="24" rx="5" fill="#e8f2fd" stroke="#0071e3" stroke-width="2"/>
+<rect x="220" y="104" width="40" height="24" rx="5" fill="#ecfdf3" stroke="#1d9e57" stroke-width="2"/>
+<text x="160" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1f">Beam balance</text>
+<text x="160" y="200" text-anchor="middle" font-size="12" fill="#6e6e73">compares masses — balanced</text>
+<text x="160" y="218" text-anchor="middle" font-size="12" fill="#6e6e73">on Earth and on the Moon</text>
+</svg>
+</div>
+<div class="readout" id="l4-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. What is the SI unit of mass?</p><div class="opts"><button data-correct="0">newton</button><button data-correct="1">kilogram</button><button data-correct="0">joule</button><button data-correct="0">gram</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Mass is measured in kilograms (kg).</div></details></div><div class="q"><p>Q2. Weight is…</p><div class="opts"><button data-correct="0">the amount of matter</button><button data-correct="1">the force of gravity on a body</button><button data-correct="0">always constant</button><button data-correct="0">measured in kilograms</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Weight is the gravitational force acting on a body.</div></details></div><div class="q"><p>Q3. A 1 kg mass is taken to the Moon. What happens?</p><div class="opts"><button data-correct="0">Its mass becomes 1/6 kg</button><button data-correct="1">Its mass stays 1 kg and its weight becomes 1/6</button><button data-correct="0">Both stay the same</button><button data-correct="0">Its weight becomes zero</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Mass is unchanged; weight is proportional to g, which is smaller on the Moon.</div></details></div><div class="q"><p>Q4. Which instrument measures weight?</p><div class="opts"><button data-correct="0">Beam balance</button><button data-correct="1">Spring balance</button><button data-correct="0">Ruler</button><button data-correct="0">Stopwatch</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">A spring balance measures force, so it measures weight.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u1l4-mass-weight"> I finished this lesson</label></section>
+<section class="lesson" id="u1l5-errors"><h2>Lesson 5: Accuracy and Error</h2><p class="meta">20 min · Unit 1 — Physical Measurement</p><ul><li>Explain instrumental error and uncertainty</li><li>List the main reasons for measurement error</li><li>Distinguish direct and indirect measurement</li><li>Calculate absolute and relative errors</li></ul><h3>Accuracy is never absolute</h3>
+<p>Every measurement uses an instrument and has some uncertainty. The error of an instrument is usually taken as <strong>half its smallest scale division</strong>. A metre scale with 1 mm divisions has an instrumental error of about 0.5 mm.</p><p>We write results as <code>X ± ΔX</code>. For a steel rod of length 56.47 ± 3 mm, the true length is unlikely to be below 56.44 mm or above 56.50 mm.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">أي قياس فيه خطأ. خطأ الأداة = نص أصغر تدريج. لو التدريج 1 مم فالخطأ حوالي 0.5 مم. النتيجة بنكتبها زي 56.47 ± 3 مم.</div></details>
+<div class="alert blue">Measurements can never be perfectly exact. The ± value shows the maximum likely error.</div>
+<h3>Reasons for measurement error</h3>
+<ol><li><strong>Improper tool:</strong> using a beam balance instead of a sensitive balance for a gold ring.</li><li><strong>Defect in the tool:</strong> an old ammeter with a demagnetised magnet or a pointer with zero error.</li><li><strong>Wrong procedure:</strong> not knowing how to use a multimeter, or reading a scale at an oblique angle.</li><li><strong>Environmental conditions:</strong> temperature, humidity and air currents. A sensitive balance is kept in a glass box for this reason.</li></ol>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">أسباب الخطأ: أداة غير مناسبة، عيب في الأداة، طريقة استخدام غلط، أو ظروف الجو زي الحرارة والرطوبة وتيارات الهواء.</div></details>
+<h3>Direct and indirect measurement</h3>
+<p><strong>Direct measurement:</strong> one tool is used, e.g. liquid density measured by a hydrometer.</p><p><strong>Indirect measurement:</strong> more than one tool is used, e.g. measure mass with a balance and volume with a graduated cylinder, then divide mass by volume.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">القياس المباشر بيستخدم أداة واحدة زي الهيدرومتر. القياس غير المباشر بيستخدم أكتر من أداة، زي قياس الكتلة والحجم ثم قسمة الكتلة على الحجم.</div></details>
+<h3>Absolute error</h3>
+<p><code>ΔX = | X − X₀ |</code></p><p><strong>X</strong> is the measured value and <strong>X₀</strong> is the actual value. The bars mean the result is always positive, whether the measured value is larger or smaller.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الخطأ المطلق = |القيمة المقاسة − القيمة الحقيقية|. دايماً موجب، سواء القياس أكبر أو أصغر.</div></details>
+<h3>Relative error</h3>
+<p><code>r = ΔX / X₀</code></p><p>The percentage error is <code>r × 100</code>. A smaller relative error means higher accuracy, which is why relative error is a better indicator than absolute error.</p><p>A result can be written as <code>(X₀ ± ΔX)</code>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الخطأ النسبي = الخطأ المطلق ÷ القيمة الحقيقية، ولو ضربناه في 100 بناخد النسبة المئوية. كل ما كان أصغر كانت الدقة أعلى.</div></details>
+<h3>Solved example 1 — mass with uncertainty</h3>
+<p>An object is reported as <code>4.5 kg ± 0.1 kg</code>, and the measured value is greater than the real value. Find X and the relative error.</p><p>ΔX = |X − X₀| → 0.1 = X − 4.5 → <strong>X = 4.6 kg</strong>.</p><p>r = 0.1 / 4.5 = 0.0222 → <strong>2.22%</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">مثال: 4.5 ± 0.1 كيلوجرام والقياس أكبر من الحقيقي. القيمة المقاسة = 4.6 كيلوجرام، والخطأ النسبي = 0.1 ÷ 4.5 = 2.22%.</div></details>
+<h3>Solved example 2 — classroom length</h3>
+<p>Measured length = 9.13 m; actual length = 9.11 m.</p><p>ΔX = |9.13 − 9.11| = 0.02 m = <strong>2 cm</strong>.</p><p>r = 0.02 / 9.11 ≈ 0.0022 → <strong>about 0.22%</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">مثال تاني: القياس 9.13 متر والحقيقي 9.11 متر. الخطأ المطلق 0.02 متر = 2 سم، والخطأ النسبي حوالي 0.22%.</div></details>
+<div class="alert green">Always divide by the actual value X₀ when calculating relative error.</div>
+<div class="lab" id="lab5">
+<h4>Try it: error visualizer</h4>
+<p class="hint">Move the measured value and the actual value — the book's classroom example (9.13 m vs 9.11 m) is the default.</p>
+<label class="field">Measured value X: <output id="l5-x">9.13 m</output></label>
+<input type="range" id="l5-x-slider" min="0" max="10" step="0.01" value="9.13" aria-label="Measured value">
+<label class="field">Actual value X&#8320;: <output id="l5-x0">9.11 m</output></label>
+<input type="range" id="l5-x0-slider" min="0" max="10" step="0.01" value="9.11" aria-label="Actual value">
+<div class="seg"><button data-x="4.6" data-x0="4.5">Book ex. 1: 4.6 vs 4.5 kg</button><button data-x="9.13" data-x0="9.11" class="on">Book ex. 2: 9.13 vs 9.11 m</button></div>
+<svg id="l5-svg" viewBox="0 0 640 130" role="img" aria-label="Error bar diagram">
+<line x1="40" y1="60" x2="600" y2="60" stroke="#1d1d1f" stroke-width="2"/>
+<g id="l5-ticks"></g>
+<rect id="l5-band" y="84" height="14" fill="#fecdca" opacity="0.7"/>
+<line id="l5-bracket" x1="0" y1="28" x2="0" y2="28" stroke="#d92d20" stroke-width="2"/>
+<line id="l5-bl" x1="0" y1="22" x2="0" y2="34" stroke="#d92d20" stroke-width="2"/>
+<line id="l5-br" x1="0" y1="22" x2="0" y2="34" stroke="#d92d20" stroke-width="2"/>
+<text id="l5-blabel" x="0" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#d92d20"></text>
+<polygon id="l5-x0m" points="0,-12 8,0 -8,0" fill="#1d9e57"/>
+<text id="l5-x0t" x="0" y="112" text-anchor="middle" font-size="12" fill="#05603a"></text>
+<circle id="l5-xm" r="7" fill="#0071e3"/>
+<text id="l5-xt" x="0" y="112" text-anchor="middle" font-size="12" fill="#0b4a8f"></text>
+</svg>
+<div class="readout" id="l5-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. A scale has 1 mm divisions. What is its usual instrumental error?</p><div class="opts"><button data-correct="0">1 mm</button><button data-correct="1">0.5 mm</button><button data-correct="0">0.1 mm</button><button data-correct="0">2 mm</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Instrumental error is taken as half the smallest division.</div></details></div><div class="q"><p>Q2. The absolute error is…</p><div class="opts"><button data-correct="0">X + X₀</button><button data-correct="1">|X − X₀|</button><button data-correct="0">ΔX / X₀</button><button data-correct="0">X × X₀</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Absolute error = |X − X₀|.</div></details></div><div class="q"><p>Q3. Measured 9.13 m, actual 9.11 m. What is the relative error?</p><div class="opts"><button data-correct="1">about 0.22%</button><button data-correct="0">about 2.2%</button><button data-correct="0">about 22%</button><button data-correct="0">2 cm</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">r = 0.02 / 9.11 ≈ 0.0022 = 0.22%.</div></details></div><div class="q"><p>Q4. Which is a direct measurement?</p><div class="opts"><button data-correct="1">Density by hydrometer</button><button data-correct="0">Density from mass and volume</button><button data-correct="0">Speed from distance and time</button><button data-correct="0">Force from mass and acceleration</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">A direct measurement uses one measuring tool.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u1l5-errors"> I finished this lesson</label></section>
+<section class="lesson" id="u2l1-motion-types"><h2>Lesson 6: Motion and Its Types</h2><p class="meta">15 min · Unit 2 — Motion</p><ul><li>Define rest and motion relative to a fixed point</li><li>Identify translational and periodic motion</li><li>Give examples of circular, vibrational and wave motion</li><li>Distinguish uniform and non-uniform linear motion</li></ul><h3>Rest and motion</h3>
+<p>An object is at rest when its position does not change with time relative to a fixed point. It is in motion when its position changes as time passes.</p><p><strong>Motion</strong> is the change in position of an object with respect to a fixed point as time passes.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الجسم يكون ساكن لو مكانه مش بيتغير مع الزمن بالنسبة لنقطة ثابتة. لو مكانه بيتغير مع الزمن يبقى متحرك.</div></details>
+<h3>Translational motion</h3>
+<p><strong>Translational (translatory) motion</strong> has a starting point and an end point along a path. Examples: motion in a straight line, projectile motion, and the motion of a train.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الحركة الانتقالية ليها بداية ونهاية على مسار، زي حركة القطار أو الجسم المقذوف أو الحركة في خط مستقيم.</div></details>
+<h3>Periodic motion</h3>
+<p><strong>Periodic motion</strong> repeats itself over equal intervals of time.</p><ul><li><strong>Circular motion:</strong> Earth around its axis and the Sun, the Moon around a planet, an electron around the nucleus, a car on a curved track.</li><li><strong>Vibrational (oscillatory) motion:</strong> a simple pendulum moving back and forth, or a swing.</li><li><strong>Wave motion:</strong> mechanical waves and electromagnetic waves.</li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الحركة الدورية تتكرر في أزمنة متساوية: دائرية زي الأرض حوالين الشمس، اهتزازية زي البندول، وموجية زي الموجات.</div></details>
+<h3>Linear motion: uniform and non-uniform</h3>
+<p><strong>Linear motion</strong> happens in a straight line, like a train on a track.</p><ul><li><strong>Uniform motion:</strong> equal distances in equal intervals of time.</li><li><strong>Non-uniform motion:</strong> unequal distances in equal intervals of time, such as an aeroplane on the runway before take-off or a rocket launching.</li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الحركة الخطية في خط مستقيم. لو قطع مسافات متساوية في أزمنة متساوية فهي منتظمة، ولو مسافات غير متساوية فهي غير منتظمة.</div></details>
+<h3>How we describe motion</h3>
+<p>Motion is described using displacement, velocity, acceleration, distance, time and speed. These ideas are developed in the next lessons.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">بنوصف الحركة بالإزاحة والسرعة والتسارع والمسافة والزمن، وهنشرةحهم في الدروس الجاية.</div></details>
+<div class="alert blue">Always state the fixed reference point when deciding whether something moves.</div>
+<div class="lab" id="lab6">
+<h4>Try it: uniform vs non-uniform motion</h4>
+<p class="hint">Watch the dots: equal spacing every second means uniform motion; growing spacing means non-uniform. The pendulum swings with periodic motion.</p>
+<div class="seg" id="l6-mode">
+<button data-mode="uniform" class="on">Uniform motion</button><button data-mode="nonuniform">Non-uniform motion</button>
+</div>
+<button class="btn" id="l6-play">Pause</button>
+<svg id="l6-track" viewBox="0 0 640 120" role="img" aria-label="Motion track">
+<line x1="40" y1="70" x2="600" y2="70" stroke="#1d1d1f" stroke-width="3"/>
+<g id="l6-ghosts"></g>
+<circle id="l6-dot" r="11" fill="#0071e3"/>
+<text x="40" y="108" font-size="12" fill="#6e6e73">t = 0 s</text><text x="600" y="108" font-size="12" text-anchor="end" fill="#6e6e73">t = 10 s</text>
+</svg>
+<div class="readout" id="l6-out"></div>
+<svg id="l6-pend" viewBox="0 0 320 210" role="img" aria-label="Swinging pendulum">
+<line x1="60" y1="20" x2="260" y2="20" stroke="#1d1d1f" stroke-width="3"/>
+<path d="M 60 20 A 110 110 0 0 1 260 20" fill="none" stroke="#d1d1d6" stroke-width="1" stroke-dasharray="4 4"/>
+<line id="l6-rod" x1="160" y1="20" x2="160" y2="130" stroke="#1d1d1f" stroke-width="3"/>
+<circle id="l6-bob" cx="160" cy="130" r="16" fill="#ff9f0a" stroke="#b54708" stroke-width="2"/>
+<circle cx="160" cy="20" r="5" fill="#1d1d1f"/>
+<text x="160" y="200" text-anchor="middle" font-size="13" fill="#6e6e73">Simple pendulum — periodic (vibrational) motion</text>
+</svg>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. An object is in motion when…</p><div class="opts"><button data-correct="1">its position changes with time</button><button data-correct="0">it is heavy</button><button data-correct="0"> it has a unit</button><button data-correct="0">it is stationary</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Motion is change of position with time relative to a fixed point.</div></details></div><div class="q"><p>Q2. Earth revolving around the Sun is an example of…</p><div class="opts"><button data-correct="0">translational motion only</button><button data-correct="1">circular periodic motion</button><button data-correct="0">wave motion</button><button data-correct="0">uniform linear motion</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">It repeats in a circular path, so it is circular periodic motion.</div></details></div><div class="q"><p>Q3. A simple pendulum moving back and forth shows…</p><div class="opts"><button data-correct="0">wave motion</button><button data-correct="1">vibrational motion</button><button data-correct="0">projectile motion</button><button data-correct="0">random motion</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Oscillating about a mean position is vibrational motion.</div></details></div><div class="q"><p>Q4. Equal distances in equal time intervals means…</p><div class="opts"><button data-correct="1">uniform motion</button><button data-correct="0">accelerated motion</button><button data-correct="0">random motion</button><button data-correct="0">non-uniform motion</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">This is the definition of uniform motion.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u2l1-motion-types"> I finished this lesson</label></section>
+<section class="lesson" id="u2l2-scalar-vector"><h2>Lesson 7: Scalar and Vector Quantities</h2><p class="meta">15 min · Unit 2 — Motion</p><ul><li>Define scalar and vector quantities</li><li>Compare distance and displacement</li><li>Solve simple path problems using Pythagoras</li><li>Recognise that displacement can be zero after a complete circle</li></ul><h3>Scalar vs vector</h3>
+<p>If we are told that a body’s temperature is 37 °C, the information is complete: we have a magnitude and a unit. But saying that wind velocity is 80 km/h is incomplete without a direction. Saying <strong>80 km/h towards the east</strong> gives a full description.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لو قلنا حرارة الجسم 37 درجة فالمعلومة كاملة. أما سرعة الرياح لازم نعرف اتجاهها؛ 80 كم/س شرقاً معلومة كاملة.</div></details>
+<h3>Definitions</h3>
+<p>A <strong>scalar quantity</strong> is fully described by its magnitude only. Examples: volume, mass, time, density, distance and speed. Scalars are added by ordinary algebra.</p><p>A <strong>vector quantity</strong> is fully described by magnitude and direction. Examples: displacement, velocity, acceleration and force. Vectors may be positive or negative according to direction.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الكمية القياسية بتتعرف بالمقدار فقط زي الكتلة والزمن والمسافة والسرعة. الكمية المتجهة بتتعرف بالمقدار والاتجاه زي الإزاحة والسرعة المتجهة والتسارع والقوة.</div></details>
+<h3>Distance and displacement</h3>
+<p>Both are measured in metres, but they are not the same.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">الاتنين بيقاسوا بالمتر بس مختلفين.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Feature</th><th>Distance</th><th>Displacement</th></tr></thead><tbody><tr><td>Meaning</td><td>Complete length of the path</td><td>Direct length from start to end in a given direction</td></tr><tr><td>Type</td><td>Scalar</td><td>Vector</td></tr><tr><td>Values</td><td>Positive only</td><td>Positive, negative or zero</td></tr></tbody></table></div>
+<h3>Grid example</h3>
+<p>An object moves through A, B, C, D, E and F on square tiles of side 0.5 km.</p><p>Distance = AB + BC + CD + DE + EF = 3 + 1 + 1.5 + 0.5 + 0.5 = <strong>6.5 km</strong>.</p><p>Displacement is AF. Using Pythagoras: AF² = (0.5 × 4)² + (0.5 × 3)² = 6.25, so AF = <strong>2.5 km</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">المسافة المقطوعة = 6.5 كم. الإزاحة من A لـ F بتحسب بنظرية فيثاغورس: 2.5 كم.</div></details>
+<h3>Circle example</h3>
+<p>Radius r = 7 m. From A to B:</p><ul><li>Distance = πr = 3.14 × 7 = <strong>22 m</strong></li><li>Displacement = 2r = <strong>14 m</strong></li></ul><p>After returning to A:</p><ul><li>Distance = 2πr = <strong>44 m</strong></li><li>Displacement = <strong>0</strong></li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لو تحركنا نص دائرة نصف قطرها 7 م: المسافة 22 م والإزاحة 14 م. لو رجعنا لنقطة البداية المسافة 44 م والإزاحة صفر.</div></details>
+<div class="alert blue">You can travel a long distance and still have zero displacement if you return to the start.</div>
+<div class="lab" id="lab7">
+<h4>Try it: distance vs displacement on the grid</h4>
+<p class="hint">Step through the book's path A &#8594; B &#8594; C &#8594; D &#8594; E &#8594; F (tiles of 0.5 km) and watch the distance grow while the displacement is the straight dashed line AF.</p>
+<div class="seg"><button id="l7-step" class="on">Next step &#9654;</button><button id="l7-reset">Reset</button></div>
+<svg id="l7-grid" viewBox="0 0 640 260" role="img" aria-label="Grid path A to F">
+<g id="l7-gridlines"></g>
+<polyline id="l7-path-full" points="" fill="none" stroke="#d1d1d6" stroke-width="3"/>
+<polyline id="l7-path-done" points="" fill="none" stroke="#0071e3" stroke-width="3"/>
+<line id="l7-disp" x1="0" y1="0" x2="0" y2="0" stroke="#d92d20" stroke-width="2" stroke-dasharray="7 5"/>
+<circle id="l7-dot" r="9" fill="#0071e3"/>
+<g id="l7-labels"></g>
+</svg>
+<div class="readout" id="l7-out"></div>
+<p class="sub">Around a circle (r = 7 m)</p>
+<div class="seg" id="l7-circle">
+<button data-c="half" class="on">Half circle (A &#8594; B)</button><button data-c="full">Full circle (back to A)</button>
+</div>
+<svg id="l7-circ" viewBox="0 0 320 200" role="img" aria-label="Circle path">
+<circle cx="160" cy="100" r="70" fill="none" stroke="#d1d1d6" stroke-width="3"/>
+<path id="l7-arc" d="M 90 100 A 70 70 0 0 1 230 100" fill="none" stroke="#0071e3" stroke-width="4"/>
+<line id="l7-diam" x1="90" y1="100" x2="230" y2="100" stroke="#d92d20" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="90" cy="100" r="7" fill="#1d1d1f"/><circle cx="230" cy="100" r="7" fill="#1d1d1f"/>
+<circle id="l7-cdot" cx="90" cy="100" r="9" fill="#0071e3"/>
+<text x="90" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1f">A</text>
+<text x="230" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1f">B</text>
+</svg>
+<div class="readout" id="l7-circ-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. Which pair is scalar, vector?</p><div class="opts"><button data-correct="1">speed, displacement</button><button data-correct="0">displacement, speed</button><button data-correct="0">force, mass</button><button data-correct="0">velocity, distance</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Speed is scalar; displacement is vector.</div></details></div><div class="q"><p>Q2. Distance is…</p><div class="opts"><button data-correct="0">the straight line from start to end</button><button data-correct="1">the total path length</button><button data-correct="0">always negative</button><button data-correct="0">a vector</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Distance is the complete length of the path travelled.</div></details></div><div class="q"><p>Q3. In the grid example, what is the total distance?</p><div class="opts"><button data-correct="0">2.5 km</button><button data-correct="1">6.5 km</button><button data-correct="0">4 km</button><button data-correct="0">5 km</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">3 + 1 + 1.5 + 0.5 + 0.5 = 6.5 km.</div></details></div><div class="q"><p>Q4. After one complete circle, the displacement is…</p><div class="opts"><button data-correct="0">2r</button><button data-correct="0">πr</button><button data-correct="1">zero</button><button data-correct="0">2πr</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">The object returns to its starting point, so displacement is zero.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u2l2-scalar-vector"> I finished this lesson</label></section>
+<section class="lesson" id="u2l3-speed-velocity"><h2>Lesson 8: Speed and Velocity</h2><p class="meta">20 min · Unit 2 — Motion</p><ul><li>Distinguish speed from velocity</li><li>Calculate speed and velocity from distance or displacement and time</li><li>Interpret the slope of a displacement-time graph</li><li>Compare uniform, variable, instantaneous and average velocity</li></ul><h3>Speed and velocity</h3>
+<p>A car speedometer gives a number but no direction; that is <strong>speed</strong>. Saying that a car moves at 80 km/h is incomplete. Saying <strong>80 km/h to the east</strong> describes its <strong>velocity</strong>.</p><p>Speed is a scalar quantity. Velocity is a vector quantity. Both use the SI unit m/s.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">عداد السيارة بيدي سرعة بدون اتجاه. لو قلنا 80 كم/س شرقاً دي سرعة متجهة (velocity). السرعة العادية قياسية والسرعة المتجهة متجهة.</div></details>
+<h3>Formulas</h3>
+<p><code>speed = distance / time</code></p><p><code>velocity = displacement / time</code></p><p>Speed uses total path length; velocity uses displacement in a stated direction.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">السرعة = المسافة ÷ الزمن. السرعة المتجهة = الإزاحة ÷ الزمن.</div></details>
+<h3>Uniform velocity from a table</h3>
+<p>An athlete’s displacement is measured each second.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">رياضي بيتحرك مسافات متساوية كل ثانية.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Time (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Displacement (m)</td><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr></tbody></table></div>
+<h3>Calculating the velocity</h3>
+<p><code>v = Δd / Δt = (df − di) / (tf − ti)</code></p><p>Using the table: v = (60 − 0) / (6 − 0) = <strong>10 m/s</strong>. The athlete covers 10 m every second.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">من الجدول: v = (60 − 0) ÷ (6 − 0) = 10 متر/ثانية.</div></details>
+<h3>Graphical meaning</h3>
+<p>On a displacement-time graph, the <strong>slope</strong> of the straight line gives the velocity: <code>slope = Δy / Δx</code>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">ميل خط الإزاحة-الزمن بيدي السرعة المتجهة: الميل = Δy ÷ Δx.</div></details>
+<h3>Uniform and variable velocity</h3>
+<p><strong>Uniform velocity:</strong> equal displacements in equal times; both magnitude and direction stay constant in a straight line.</p><p><strong>Non-uniform (variable) velocity:</strong> unequal displacements in equal times; magnitude or direction changes.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">السرعة المتجهة المنتظمة: إزاحات متساوية في أزمنة متساوية. المتغيرة: إزاحات غير متساوية أو يتغير الاتجاه.</div></details>
+<h3>Instantaneous and average velocity</h3>
+<p><strong>Instantaneous velocity</strong> is the velocity at one instant, like the speedometer reading. Graphically it is the slope of the tangent at that instant.</p><p><strong>Average velocity</strong> = total displacement / total time. Graphically it is the slope of the straight line joining the start and end points.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">السرعة اللحظية عند لحظة معينة وميل المماس عندها. متوسط السرعة المتجهة = إجمالي الإزاحة ÷ إجمالي الزمن.</div></details>
+<div class="alert green">Average velocity uses displacement, not total distance.</div>
+<div class="lab" id="lab8">
+<h4>Try it: displacement&#8211;time graph</h4>
+<p class="hint">Change the velocity — the slope of the line is the velocity. The dots are the book's athlete table (10 m/s).</p>
+<label class="field">Velocity v: <output id="l8-v">10 m/s</output></label>
+<input type="range" id="l8-slider" min="0" max="20" step="0.5" value="10" aria-label="Velocity in metres per second">
+<svg id="l8-svg" viewBox="0 0 640 300" role="img" aria-label="Displacement-time graph">
+<g id="l8-grid"></g>
+<line x1="50" y1="260" x2="600" y2="260" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="50" y1="260" x2="50" y2="20" stroke="#1d1d1f" stroke-width="2"/>
+<text x="590" y="282" font-size="12" text-anchor="end" fill="#6e6e73">time t (s)</text>
+<text x="56" y="34" font-size="12" fill="#6e6e73">displacement d (m)</text>
+<g id="l8-dots"></g>
+<line id="l8-line" x1="50" y1="260" x2="590" y2="140" stroke="#0071e3" stroke-width="3"/>
+<circle id="l8-point" r="8" fill="#d92d20"/>
+<text id="l8-pt" x="0" y="0" font-size="13" font-weight="bold" fill="#d92d20"></text>
+</svg>
+<div class="readout" id="l8-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. Which statement is correct?</p><div class="opts"><button data-correct="0">Speed is a vector; velocity is a scalar</button><button data-correct="1">Speed is a scalar; velocity is a vector</button><button data-correct="0">Both are vectors</button><button data-correct="0">Both are scalars</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Speed has magnitude only; velocity needs magnitude and direction.</div></details></div><div class="q"><p>Q2. Velocity is calculated from…</p><div class="opts"><button data-correct="0">distance / time</button><button data-correct="1">displacement / time</button><button data-correct="0">mass / time</button><button data-correct="0">force / time</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Velocity = displacement / time.</div></details></div><div class="q"><p>Q3. On a displacement-time graph, the slope gives…</p><div class="opts"><button data-correct="0">acceleration</button><button data-correct="1">velocity</button><button data-correct="0">force</button><button data-correct="0">mass</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Slope = change in displacement / change in time = velocity.</div></details></div><div class="q"><p>Q4. Average velocity equals…</p><div class="opts"><button data-correct="0">total distance / total time</button><button data-correct="1">total displacement / total time</button><button data-correct="0">final speed × time</button><button data-correct="0">initial speed only</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Average velocity = total displacement / total time.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u2l3-speed-velocity"> I finished this lesson</label></section>
+<section class="lesson" id="u2l4-acceleration"><h2>Lesson 9: Acceleration</h2><p class="meta">15 min · Unit 2 — Motion</p><ul><li>Define acceleration as the rate of change of velocity</li><li>Use a = Δv / Δt with SI units</li><li>Interpret the slope of a velocity-time graph</li><li>Identify positive, negative and zero acceleration</li></ul><h3>What is acceleration?</h3>
+<p>Motion in which velocity changes with time is accelerated motion. There are two ways to accelerate: change the speed, change the direction, or change both.</p><p><strong>Acceleration</strong> is the change in velocity per unit time, or the rate of change of velocity.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">أي حركة تتغير فيها السرعة المتجهة مع الزمن هي حركة متسارعة. التسارع يعني التغير في السرعة المتجهة لكل وحدة زمن. ممكن يتغير المقدار أو الاتجاه.</div></details>
+<h3>Formula and unit</h3>
+<p><code>a = Δv / Δt = (vf − vi) / Δt</code></p><p>The SI unit is <strong>m/s²</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">قانون التسارع: a = (السرعة النهائية − الابتدائية) ÷ الزمن، والوحدة متر/ثانية².</div></details>
+<h3>Worked velocity-time table</h3>
+<p>Use the athlete’s velocities below.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">جدول سرعات رياضي.</div></details>
+<div class="table-scroll"><table><thead><tr><th>Time (s)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead><tbody><tr><td>Velocity (m/s)</td><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr></tbody></table></div>
+<h3>Calculating acceleration</h3>
+<p><code>a = (50 − 10) / (10 − 2) = 40 / 8 = 5 m/s²</code></p><p>The athlete’s velocity increases by 5 m/s every second.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">من الجدول: a = (50 − 10) ÷ (10 − 2) = 5 متر/ثانية².</div></details>
+<h3>Velocity-time graph</h3>
+<p>On a velocity-time graph, the slope of the straight line gives the acceleration: <code>slope = Δy / Δx</code>. The area under the line represents displacement.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">ميل خط السرعة-الزمن بيدي التسارع، والمساحة تحت المنحنى بتمثل الإزاحة.</div></details>
+<h3>Types of acceleration</h3>
+<ul><li><strong>Positive acceleration:</strong> velocity increases.</li><li><strong>Negative acceleration (deceleration):</strong> velocity decreases.</li><li><strong>Zero acceleration:</strong> uniform velocity.</li><li>Acceleration may be uniform (constant) or variable.</li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">التسارع موجب لما السرعة تزيد، سالب (تباطؤ) لما تقل، وصفر لما تكون ثابتة. ممكن يكون ثابت أو متغير.</div></details>
+<div class="alert green">A body moving around a curve at constant speed still accelerates because its direction changes.</div>
+<div class="lab" id="lab9">
+<h4>Try it: velocity&#8211;time graph</h4>
+<p class="hint">Change the acceleration — the slope of the line is the acceleration, and the shaded area under it is the displacement. The dots are the book's table (a = 5 m/s&#178;).</p>
+<label class="field">Acceleration a: <output id="l9-a">5 m/s&#178;</output></label>
+<input type="range" id="l9-slider" min="0" max="10" step="0.5" value="5" aria-label="Acceleration in metres per second squared">
+<svg id="l9-svg" viewBox="0 0 640 300" role="img" aria-label="Velocity-time graph">
+<g id="l9-grid"></g>
+<line x1="50" y1="260" x2="600" y2="260" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="50" y1="260" x2="50" y2="20" stroke="#1d1d1f" stroke-width="2"/>
+<text x="590" y="282" font-size="12" text-anchor="end" fill="#6e6e73">time t (s)</text>
+<text x="56" y="34" font-size="12" fill="#6e6e73">velocity v (m/s)</text>
+<polygon id="l9-area" points="" fill="#e8f2fd" stroke="none"/>
+<g id="l9-dots"></g>
+<line id="l9-line" x1="50" y1="260" x2="570" y2="60" stroke="#0071e3" stroke-width="3"/>
+<circle id="l9-point" r="8" fill="#d92d20"/>
+<text id="l9-pt" x="0" y="0" font-size="13" font-weight="bold" fill="#d92d20"></text>
+</svg>
+<div class="readout" id="l9-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. What is the SI unit of acceleration?</p><div class="opts"><button data-correct="0">m/s</button><button data-correct="1">m/s²</button><button data-correct="0">N</button><button data-correct="0">J</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Acceleration is measured in m/s².</div></details></div><div class="q"><p>Q2. A car turns a corner at constant speed. Does it accelerate?</p><div class="opts"><button data-correct="0">No, speed is constant</button><button data-correct="1">Yes, direction changes</button><button data-correct="0">Only if it stops</button><button data-correct="0">Only on a straight road</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Changing direction changes velocity, so there is acceleration.</div></details></div><div class="q"><p>Q3. Acceleration is given by…</p><div class="opts"><button data-correct="0">Δv × Δt</button><button data-correct="1">(vf − vi) / Δt</button><button data-correct="0">Δd / Δt</button><button data-correct="0">m × g</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">a = Δv / Δt.</div></details></div><div class="q"><p>Q4. Negative acceleration is also called…</p><div class="opts"><button data-correct="0">uniform velocity</button><button data-correct="1">deceleration</button><button data-correct="0">free fall</button><button data-correct="0">displacement</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Negative acceleration means the velocity is decreasing.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u2l4-acceleration"> I finished this lesson</label></section>
+<section class="lesson" id="u2l5-equations"><h2>Lesson 10: Equations of Motion</h2><p class="meta">20 min · Unit 2 — Motion</p><ul><li>State the three equations of uniform acceleration</li><li>Choose the correct equation for a given problem</li><li>Solve straight-line motion problems</li><li>Compare a given position relation with the standard equations</li></ul><h3>Motion with uniform acceleration</h3>
+<p>Many important motions have constant acceleration: objects falling near Earth and projectiles. For motion in a straight line with uniform acceleration <strong>a</strong>, we use:</p><ul><li>initial velocity <strong>vi</strong></li><li>final velocity <strong>vf</strong></li><li>time <strong>t</strong></li><li>displacement <strong>d</strong></li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">حركة كتير ليها تسارع ثابت زي سقوط الأجسام والقذائف. المتغيرات: السرعة الابتدائية والنهائية، الزمن، والإزاحة.</div></details>
+<h3>Equation 1 — velocity and time</h3>
+<p><code>vf = vi + a t</code></p><p>Use it when you know vi, a and t and need vf.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">المعادلة الأولى: vf = vi + at.</div></details>
+<h3>Equation 2 — displacement and time</h3>
+<p><code>d = vi t + ½ a t²</code></p><p>Use it when you need displacement from initial velocity, acceleration and time.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">المعادلة الثانية: d = vi t + ½ a t².</div></details>
+<h3>Equation 3 — displacement and velocity</h3>
+<p><code>vf² = vi² + 2 a d</code></p><p>Use it when time is not given.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">المعادلة الثالثة: vf² = vi² + 2ad، ومفيدة لو الزمن مش معطى.</div></details>
+<div class="alert blue">Choose the equation that does not contain the quantity you are not given.</div>
+<h3>Example 1 — find initial velocity and time</h3>
+<p>vf = 30 m/s, a = 2 m/s², d = 20 m.</p><p>vi² = vf² − 2ad = 900 − 80 = 820 → <strong>vi ≈ 28.6 m/s</strong>.</p><p>t = (vf − vi) / a = (30 − 28.6) / 2 ≈ <strong>0.7 s</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">مثال: السرعة النهائية 30 والتسارع 2 والإزاحة 20. السرعة الابتدائية حوالي 28.6 م/ث والزمن حوالي 0.7 ثانية.</div></details>
+<h3>Example 2 — car starting from rest</h3>
+<p>vi = 0, a = 2 m/s², t = 10 s.</p><p>d = 0 × 10 + ½ × 2 × 10² = <strong>100 m</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">عربيه بدأت من السكون بتسارع 2 لمدة 10 ثواني: المسافة 100 متر.</div></details>
+<h3>Example 3 — braking train</h3>
+<p>vi = 10 m/s, vf = 0, a = −1 m/s².</p><p>t = (0 − 10) / (−1) = <strong>10 s</strong>.</p><p>d = 10 × 10 + ½ × (−1) × 10² = 100 − 50 = <strong>50 m</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">قطار سرعته 10 م/ث وبيكبح بتسارع سالب 1. بيقف بعد 10 ثواني وقطع 50 متر.</div></details>
+<div class="alert red">When brakes are applied, acceleration is opposite to motion, so use a negative value.</div>
+<h3>Example 4 — compare with a given relation</h3>
+<p>A body moves according to <code>d = 14t + 10t²</code>. Compare with <code>d = vi t + ½ a t²</code>:</p><ul><li><strong>vi = 14 m/s</strong></li><li>½a = 10 → <strong>a = 20 m/s²</strong></li><li>At t = 5 s: d = 14×5 + 10×25 = 70 + 250 = <strong>320 m</strong></li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">علاقة الحركة d = 14t + 10t². بمقارنتها بالقانون القياسي: السرعة الابتدائية 14 م/ث والتسارع 20 م/ث²، وبعد 5 ثواني الإزاحة 320 م.</div></details>
+<div class="lab" id="lab10">
+<h4>Try it: equations of motion solver</h4>
+<p class="hint">Enter vi, a and t — vf and d update live. Or load one of the book's examples.</p>
+<div class="seg" id="l10-presets">
+<button data-vi="0" data-a="2" data-t="10">Car from rest (d = 100 m)</button><button data-vi="10" data-a="-1" data-t="10">Braking train (d = 50 m)</button><button data-vi="14" data-a="20" data-t="5">d = 14t + 10t&#178; (d = 320 m)</button>
+</div>
+<div class="row">
+<label>vi (m/s) <input type="number" id="l10-vi" value="0" step="any"></label>
+<label>a (m/s&#178;) <input type="number" id="l10-a" value="2" step="any"></label>
+<label>t (s) <input type="number" id="l10-t" value="10" step="any"></label>
+</div>
+<svg id="l10-svg" viewBox="0 0 640 90" role="img" aria-label="Motion track">
+<line x1="30" y1="45" x2="590" y2="45" stroke="#1d1d1f" stroke-width="3"/>
+<text x="30" y="30" font-size="12" fill="#6e6e73">start (0 m)</text>
+<text x="590" y="30" font-size="12" text-anchor="end" fill="#6e6e73">350 m</text>
+<g id="l10-car"><rect x="-16" y="-14" width="32" height="16" rx="5" fill="#0071e3"/><circle cx="-9" cy="6" r="5" fill="#1d1d1f"/><circle cx="9" cy="6" r="5" fill="#1d1d1f"/></g>
+</svg>
+<div class="readout" id="l10-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. Which equation links vf, vi, a and t?</p><div class="opts"><button data-correct="1">vf = vi + at</button><button data-correct="0">vf² = vi² + 2ad</button><button data-correct="0">d = vi t + ½at²</button><button data-correct="0">a = d/t</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">vf = vi + at is the velocity-time equation.</div></details></div><div class="q"><p>Q2. A car starts from rest with a = 2 m/s² for 10 s. How far does it travel?</p><div class="opts"><button data-correct="0">20 m</button><button data-correct="0">50 m</button><button data-correct="1">100 m</button><button data-correct="0">200 m</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">d = ½ × 2 × 10² = 100 m.</div></details></div><div class="q"><p>Q3. A train moving at 10 m/s brakes with a = −1 m/s². What is its stopping distance?</p><div class="opts"><button data-correct="0">10 m</button><button data-correct="1">50 m</button><button data-correct="0">100 m</button><button data-correct="0">5 m</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Stopping time is 10 s and distance is 50 m.</div></details></div><div class="q"><p>Q4. If d = 14t + 10t², what is the acceleration?</p><div class="opts"><button data-correct="0">10 m/s²</button><button data-correct="0">14 m/s²</button><button data-correct="1">20 m/s²</button><button data-correct="0">24 m/s²</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">Compare ½a with 10, so a = 20 m/s².</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u2l5-equations"> I finished this lesson</label></section>
+<section class="lesson" id="u2l6-free-fall"><h2>Lesson 11: Free Fall (Applications of Motion)</h2><p class="meta">20 min · Unit 2 — Motion</p><ul><li>Explain free fall and the effect of air resistance</li><li>State the value and meaning of g</li><li>Apply the equations of motion to falling and upward-thrown objects</li><li>Use the symmetry of rise and fall times</li></ul><h3>Free fall</h3>
+<p>If we drop a book and a sheet of paper from the same height, air resistance affects the paper more than the book. If the paper is placed flat on top of the book, both fall together.</p><p><strong>Free fall</strong> is motion under the effect of weight only, neglecting air resistance. Galileo showed that objects of different masses reach the ground at the same time when air resistance is neglected.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لو أسقطنا كتاب وورقة من نفس الارتفاع، مقاومة الهواء بتأثر على الورقة أكتر. لو حطينا الورقة فوق الكتاب هينزلوا مع بعض. السقوط الحر يعني نهمل مقاومة الهواء.</div></details>
+<h3>Free-fall acceleration g</h3>
+<p><code>g = 9.8 m/s²</code>. This means the velocity of a freely falling object increases by 9.8 m/s every second.</p><p>The value of g varies slightly from place to place depending on distance from Earth’s centre.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">تسارع الجاذبية الأرضية g = 9.8 م/ث²، يعني سرعة الجسم بتزيد 9.8 م/ث كل ثانية. قيمته بتختلف شوية حسب البعد عن مركز الأرض.</div></details>
+<h3>Two important cautions</h3>
+<ul><li>When an object falls freely from a height, <strong>vi = 0</strong>.</li><li>When an object is thrown upward and reaches maximum height, <strong>vf = 0</strong>.</li></ul>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لو الجسم ساقط من ارتفاع فالسرعة الابتدائية صفر. لو رميناه لأعلىfoul ووصل لأعلى نقطة فالسرعة النهائية هناك صفر.</div></details>
+<div class="alert red">Choose the sign of g according to your chosen positive direction.</div>
+<h3>Example 1 — falling from 19.6 m</h3>
+<p>An object falls from a building 19.6 m high. Use vi = 0, g = 9.8 m/s².</p><p>d = ½ g t² → 19.6 = 4.9 t² → <strong>t = 2 s</strong>.</p><p>v = g t = 9.8 × 2 = <strong>19.6 m/s</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">جسم سقط من ارتفاع 19.6 متر. الزمن 2 ثانية والسرعة عند الوصول 19.6 م/ث.</div></details>
+<h3>Example 2 — thrown upward at 49 m/s</h3>
+<p>vi = 49 m/s upward; at maximum height vf = 0; g = 9.8 m/s².</p><p>Maximum height: vf² = vi² − 2gd → 0 = 49² − 2×9.8×d → <strong>d = 122.5 m</strong>.</p><p>Time to rise: t = vi / g = 49 / 9.8 = <strong>5 s</strong>.</p><p>The body returns to its release point with speed <strong>49 m/s</strong>, and the fall time from maximum height is also <strong>5 s</strong>.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">جسم اترمى لفوق بسرعة 49 م/ث. أعلى ارتفاع 122.5 متر، الزمن للصعود 5 ثواني، بيرجع بنفس السرعة 49 م/ث، وزمن النزول 5 ثواني.</div></details>
+<h3>Symmetry of rise and fall</h3>
+<p>When air resistance is neglected, <strong>time of rise = time of fall</strong> back to the release point, and the return speed equals the launch speed in magnitude.</p>
+<details class="ar"><summary>شرح مبسط بالعربي</summary><div class="ar-body">لو مهملين مقاومة الهواء، زمن الصعود = زمن النزول لنفس نقطة الإطلاق، وسرعة الرجوع تساوي سرعة الإطلاق.</div></details>
+<div class="alert green">Free fall is just uniform acceleration with a = g and vi = 0 for a dropped object.</div>
+<div class="lab" id="lab11">
+<h4>Try it: free fall</h4>
+<p class="hint">Drop the ball from the book's 19.6 m building, or throw it upward at 49 m/s and watch it rise and fall.</p>
+<div class="views">
+<button data-view="diagram" class="on">Diagram</button>
+<button data-view="graph">Height&#8211;time graph</button>
+</div>
+<div class="seg" id="l11-mode">
+<button data-mode="drop" class="on">Drop from rest</button><button data-mode="throw">Throw upward (vi = 49 m/s)</button>
+</div>
+<label class="field">Drop height: <output id="l11-h">19.6 m</output></label>
+<input type="range" id="l11-slider" min="4.9" max="78.4" step="4.9" value="19.6" aria-label="Drop height in metres">
+<div class="row"><button class="btn" id="l11-play">Play</button><button class="btn ghost" id="l11-reset">Reset</button></div>
+<div class="pane" data-pane="diagram">
+<svg id="l11-diagram" viewBox="0 0 320 300" role="img" aria-label="Falling ball diagram">
+<rect x="30" y="20" width="70" height="240" fill="#f5f5f7" stroke="#d1d1d6"/>
+<g id="l11-marks"></g>
+<line x1="20" y1="260" x2="300" y2="260" stroke="#1d1d1f" stroke-width="3"/>
+<line id="l11-trail" x1="170" y1="0" x2="170" y2="0" stroke="#0071e3" stroke-width="2" stroke-dasharray="4 4"/>
+<circle id="l11-ball" cx="170" cy="40" r="12" fill="#ff9f0a" stroke="#b54708" stroke-width="2"/>
+<text x="170" y="290" text-anchor="middle" font-size="13" fill="#6e6e73">ground</text>
+</svg>
+</div>
+<div class="pane" data-pane="graph" hidden>
+<svg id="l11-graph" viewBox="0 0 640 300" role="img" aria-label="Height-time graph">
+<line x1="50" y1="260" x2="600" y2="260" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="50" y1="260" x2="50" y2="20" stroke="#1d1d1f" stroke-width="2"/>
+<text x="590" y="282" font-size="12" text-anchor="end" fill="#6e6e73">time t (s)</text>
+<text x="56" y="34" font-size="12" fill="#6e6e73">height h (m)</text>
+<g id="l11-ggrid"></g>
+<path id="l11-curve" d="" fill="none" stroke="#0071e3" stroke-width="3"/>
+<circle id="l11-gpoint" r="8" fill="#d92d20"/>
+</svg>
+</div>
+<div class="readout" id="l11-out"></div>
+</div>
+<div class="quiz"><h3>Check yourself</h3><div class="q"><p>Q1. What is the value of free-fall acceleration near Earth?</p><div class="opts"><button data-correct="0">1.6 m/s²</button><button data-correct="1">9.8 m/s²</button><button data-correct="0">98 m/s²</button><button data-correct="0">0 m/s²</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">g ≈ 9.8 m/s² near Earth.</div></details></div><div class="q"><p>Q2. An object is dropped from rest. What is its initial velocity?</p><div class="opts"><button data-correct="0">9.8 m/s</button><button data-correct="1">zero</button><button data-correct="0">19.6 m/s</button><button data-correct="0">unknown</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">A dropped object starts from rest, so vi = 0.</div></details></div><div class="q"><p>Q3. At maximum height for an upward throw, what is vf?</p><div class="opts"><button data-correct="1">zero</button><button data-correct="0">49 m/s</button><button data-correct="0">9.8 m/s</button><button data-correct="0">equal to g</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">At the highest point the velocity is momentarily zero.</div></details></div><div class="q"><p>Q4. How long does an object take to fall 19.6 m from rest?</p><div class="opts"><button data-correct="0">1 s</button><button data-correct="1">2 s</button><button data-correct="0">4 s</button><button data-correct="0">9.8 s</button></div><div class="fb"></div><details class="ans"><summary>Why?</summary><div class="ans-body">19.6 = ½ × 9.8 × t² gives t = 2 s.</div></details></div><p class="score" data-score></p></div><label style="display:block;margin-top:20px"><input type="checkbox" class="done-toggle" data-lesson="u2l6-free-fall"> I finished this lesson</label></section>
+
+<section class="lesson glossary"><h2>Glossary</h2>
+<input type="text" placeholder="Search a term…" aria-label="Search glossary">
+<dl><dt>Measurement</dt><dd>Comparing an unknown quantity with a unit of the same kind.</dd><dt>Unit</dt><dd>A standard quantity used to express the magnitude of other quantities.</dd><dt>SI</dt><dd>Système International — the international system of units agreed in 1960.</dd><dt>Fundamental quantity</dt><dd>A quantity that cannot be defined in terms of other physical quantities.</dd><dt>Derived quantity</dt><dd>A quantity defined in terms of fundamental quantities.</dd><dt>Mass</dt><dd>The quantity of matter in a body; its resistance to change in motion.</dd><dt>Weight</dt><dd>The gravitational force acting on a body; Fg = m g.</dd><dt>Instrumental error</dt><dd>Half the smallest scale division of an instrument.</dd><dt>Absolute error</dt><dd>ΔX = |X − X₀|, the difference between measured and actual values.</dd><dt>Relative error</dt><dd>r = ΔX / X₀; smaller values mean higher accuracy.</dd><dt>Vernier caliper</dt><dd>An instrument with a main scale and sliding vernier scale for lengths about 1–10 cm.</dd><dt>Micrometer</dt><dd>An instrument for very small lengths with accuracy about 0.01 mm.</dd><dt>Motion</dt><dd>Change of position with time relative to a fixed point.</dd><dt>Distance</dt><dd>The complete length of the path travelled; a scalar.</dd><dt>Displacement</dt><dd>The direct length from start to end in a given direction; a vector.</dd><dt>Scalar quantity</dt><dd>A quantity fully described by magnitude only.</dd><dt>Vector quantity</dt><dd>A quantity fully described by magnitude and direction.</dd><dt>Speed</dt><dd>Distance travelled per unit time; a scalar.</dd><dt>Velocity</dt><dd>Displacement per unit time; a vector.</dd><dt>Acceleration</dt><dd>Rate of change of velocity; a = Δv / Δt.</dd><dt>Uniform motion</dt><dd>Equal distances in equal intervals of time.</dd><dt>Periodic motion</dt><dd>Motion that repeats itself over equal time intervals.</dd><dt>Free fall</dt><dd>Motion under weight only, neglecting air resistance.</dd><dt>g</dt><dd>Acceleration due to gravity, about 9.8 m/s² near Earth.</dd></dl></section>
+<footer>Built with Papermorph — github.com/ahmdmusa/papermorph · Source: Saeed Mohamed Ali; revised by Dr. Aziza Ragab Khalifa</footer>
+</div>
+<script>/* Papermorph — generic interactive components.
+   Every component is driven by data attributes in the HTML, so a new
+   book needs no custom JavaScript: write the markup, Papermorph wires it.
+   Components: progress checkboxes, lab view switcher, logic-gate
+   simulator, binary converter, Ohm's-law calculator, quiz, glossary. */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---- Reading progress (saved on this device, best effort) ---- */
+  var store = null;
+  try { store = window.localStorage; } catch (e) { store = null; }
+  var KEY = "papermorph-progress-" + (document.body.getAttribute("data-book") || "book");
+  function loadProgress() {
+    try { return JSON.parse(store.getItem(KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function saveProgress(p) { try { store.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  var progress = loadProgress();
+  function renderProgress() {
+    var boxes = $$(".done-toggle");
+    if (!boxes.length) return;
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var bar = $("#progress-bar"), label = $("#progress-label");
+    if (bar) bar.style.width = Math.round(100 * done / boxes.length) + "%";
+    if (label) label.textContent = done + " / " + boxes.length + " lessons done";
+  }
+  $$(".done-toggle").forEach(function (box) {
+    var id = box.getAttribute("data-lesson");
+    if (id && progress[id]) box.checked = true;
+    box.addEventListener("change", function () {
+      progress[id] = box.checked; saveProgress(progress); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---- Lab view switcher: Schematic <-> Breadboard ---- */
+  $$(".lab").forEach(function (lab) {
+    var buttons = $$(".views button", lab);
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var view = btn.getAttribute("data-view");
+        $$(".pane", lab).forEach(function (pane) {
+          pane.hidden = pane.getAttribute("data-pane") !== view;
+        });
+      });
+    });
+  });
+
+  /* ---- Logic-gate simulator ----
+     Markup: <div class="gate" data-gate="AND">
+       <button data-in="a">A</button><button data-in="b">B</button>
+       <span class="led" data-out></span><span data-y></span>
+       <table data-truth> rows carry data-a data-b data-y </table>
+     Supported gates: AND OR NAND NOR XOR XNOR NOT (NOT uses only A). */
+  var GATES = {
+    AND: function (a, b) { return a && b; },
+    OR: function (a, b) { return a || b; },
+    NAND: function (a, b) { return !(a && b); },
+    NOR: function (a, b) { return !(a || b); },
+    XOR: function (a, b) { return a !== b; },
+    XNOR: function (a, b) { return a === b; },
+    NOT: function (a) { return !a; }
+  };
+  $$(".gate").forEach(function (g) {
+    var type = (g.getAttribute("data-gate") || "AND").toUpperCase();
+    var fn = GATES[type] || GATES.AND;
+    var state = { a: false, b: false };
+    function render() {
+      var y = fn(state.a, state.b) ? 1 : 0;
+      $$("[data-in]", g).forEach(function (btn) {
+        var k = btn.getAttribute("data-in");
+        btn.classList.toggle("on", !!state[k]);
+        btn.textContent = (k === "a" ? "A" : "B") + " = " + (state[k] ? 1 : 0);
+      });
+      var led = $("[data-out]", g);
+      if (led) led.classList.toggle("on", y === 1);
+      var yEl = $("[data-y]", g);
+      if (yEl) yEl.textContent = "Y = " + y;
+      $$("[data-truth] tr[data-a]", g).forEach(function (row) {
+        var ra = row.getAttribute("data-a") === "1";
+        var rb = row.getAttribute("data-b") === "1";
+        row.classList.toggle("hl", ra === state.a && (type === "NOT" || rb === state.b));
+      });
+      var flow = $("[data-flow]", g);
+      if (flow) flow.style.opacity = y === 1 ? "1" : ".25";
+    }
+    $$("[data-in]", g).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-in");
+        state[k] = !state[k]; render();
+      });
+    });
+    render();
+  });
+
+  /* ---- Binary converter: decimal <-> binary <-> hex, live ---- */
+  $$(".converter").forEach(function (c) {
+    var dec = $("[data-dec]", c), bin = $("[data-bin]", c), hex = $("[data-hex]", c);
+    var out = $("[data-out]", c);
+    function show(n) {
+      if (isNaN(n)) { if (out) out.textContent = "Enter a number."; return; }
+      if (dec) dec.value = n;
+      if (bin) bin.value = n.toString(2);
+      if (hex) hex.value = n.toString(16).toUpperCase();
+      if (out) out.textContent = n + "₁₀ = " + n.toString(2) + "₂ = " + n.toString(16).toUpperCase() + "₁₆";
+    }
+    if (dec) dec.addEventListener("input", function () { show(parseInt(dec.value, 10)); });
+    if (bin) bin.addEventListener("input", function () { show(parseInt(bin.value, 2)); });
+    if (hex) hex.addEventListener("input", function () { show(parseInt(hex.value, 16)); });
+    show(13);
+  });
+
+  /* ---- Ohm's-law calculator: sliders for V and R -> I and P ---- */
+  $$(".ohm").forEach(function (o) {
+    var v = $("[data-v]", o), r = $("[data-r]", o);
+    var out = $("[data-out]", o);
+    function render() {
+      var V = parseFloat(v.value), R = parseFloat(r.value);
+      var I = V / R, P = V * I;
+      if (out) out.textContent = "V = " + V + " V · R = " + R + " Ω  →  I = V/R = " + I.toFixed(3) +
+        " A (" + (I * 1000).toFixed(1) + " mA) · P = V×I = " + P.toFixed(3) + " W";
+      var vl = $("[data-v-label]", o); if (vl) vl.textContent = V + " V";
+      var rl = $("[data-r-label]", o); if (rl) rl.textContent = R + " Ω";
+    }
+    v.addEventListener("input", render); r.addEventListener("input", render);
+    render();
+  });
+
+  /* ---- Quiz: instant feedback + per-lesson score ---- */
+  $$(".quiz").forEach(function (quiz) {
+    var total = $$(".q", quiz).length, answered = 0, correct = 0;
+    var scoreEl = $("[data-score]", quiz);
+    function renderScore() {
+      if (scoreEl) scoreEl.textContent = correct + " / " + total + " correct (" + answered + " answered)";
+    }
+    $$(".q", quiz).forEach(function (q) {
+      var done = false;
+      $$(".opts button", q).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (done) return; done = true; answered++;
+          var ok = btn.getAttribute("data-correct") === "1";
+          btn.classList.add(ok ? "right" : "wrong");
+          if (!ok) {
+            var right = $(".opts button[data-correct='1']", q);
+            if (right) right.classList.add("right");
+          } else { correct++; }
+          var fb = $(".fb", q);
+          if (fb) {
+            fb.textContent = ok ? "✓ Correct!" : "✗ Not quite — the highlighted answer is correct.";
+            fb.className = "fb " + (ok ? "ok" : "no");
+          }
+          renderScore();
+        });
+      });
+    });
+    renderScore();
+  });
+
+  /* ---- Glossary search ---- */
+  $$(".glossary").forEach(function (g) {
+    var input = $("input", g);
+    if (!input) return;
+    input.addEventListener("input", function () {
+      var needle = input.value.trim().toLowerCase();
+      $$("dt", g).forEach(function (dt) {
+        var dd = dt.nextElementSibling;
+        var show = !needle || dt.textContent.toLowerCase().indexOf(needle) !== -1 ||
+          (dd && dd.textContent.toLowerCase().indexOf(needle) !== -1);
+        dt.style.display = show ? "" : "none";
+        if (dd) dd.style.display = show ? "" : "none";
+      });
+    });
+  });
+
+  /* ---- New interactive figures (Lessons 1-11) ---- */
+  function fmt(n, d) {
+    var v = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+    return (v === 0 ? 0 : v).toString();
+  }
+  function svgEl(name, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  /* ---- Lab 1: SI prefix explorer ---- */
+  (function () {
+    var lab = $("#lab1"); if (!lab) return;
+    var PREFIX = { "-18": ["atto", "a"], "-15": ["femto", "f"], "-12": ["pico", "p"],
+      "-9": ["nano", "n"], "-6": ["micro", "\u00b5"], "-3": ["milli", "m"], "0": ["(base unit)", ""],
+      "3": ["kilo", "k"], "6": ["mega", "M"], "9": ["giga", "G"], "12": ["tera", "T"],
+      "15": ["peta", "P"], "18": ["exa", "E"] };
+    var slider = $("#l1-slider"), powOut = $("#l1-pow"), out = $("#l1-out");
+    var ticks = $("#l1-ticks"), marker = $("#l1-marker"), dot = $("#l1-dot");
+    var SUP = { "-": "\u207b", "0": "\u2070", "1": "\u00b9", "2": "\u00b2", "3": "\u00b3",
+      "4": "\u2074", "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079" };
+    function sup(n) { return String(n).split("").map(function (c) { return SUP[c] || c; }).join(""); }
+    function xFor(p) { return 20 + (p + 18) / 36 * 600; }
+    for (var p = -18; p <= 18; p += 3) {
+      ticks.appendChild(svgEl("line", { x1: xFor(p), y1: 22, x2: xFor(p), y2: 38, stroke: "#1d1d1f", "stroke-width": 2 }));
+      var t = svgEl("text", { x: xFor(p), y: 56, "text-anchor": "middle", "font-size": 11, fill: "#6e6e73" });
+      t.textContent = "10" + sup(p); ticks.appendChild(t);
+    }
+    var val = $("#l1-val"), conv = $("#l1-conv");
+    function render() {
+      var p = parseInt(slider.value, 10), pr = PREFIX[String(p)];
+      powOut.textContent = "10" + sup(p);
+      marker.setAttribute("points", (xFor(p) - 9) + ",14 " + (xFor(p) + 9) + ",14 " + xFor(p) + ",26");
+      dot.setAttribute("cx", xFor(p)); dot.setAttribute("cy", 30);
+      out.textContent = "10" + sup(p) + " = " + pr[0] + (pr[1] ? " (" + pr[1] + ")" : "") +
+        "  \u2014  1 " + pr[1] + "m = " + Math.pow(10, p) + " m";
+      var v = parseFloat(val.value);
+      if (isNaN(v)) { conv.textContent = "Enter a number of metres."; return; }
+      conv.textContent = fmt(v, 4) + " m = " + fmt(v / 1000, 4) + " km = " + fmt(v * 100, 4) +
+        " cm = " + fmt(v * 1000, 4) + " mm";
+    }
+    slider.addEventListener("input", render); val.addEventListener("input", render); render();
+  })();
+
+  /* ---- Lab 2: derived-unit builder ---- */
+  (function () {
+    var lab = $("#lab2"); if (!lab) return;
+    var Q = {
+      velocity: { boxes: ["m", "s"], ops: ["\u00f7"], res: "m/s", name: "velocity", f: "velocity = length \u00f7 time" },
+      acceleration: { boxes: ["m", "s\u00b2"], ops: ["\u00f7"], res: "m/s\u00b2", name: "acceleration", f: "acceleration = velocity \u00f7 time = length \u00f7 time\u00b2" },
+      force: { boxes: ["kg", "m", "s\u00b2"], ops: ["\u00d7", "\u00f7"], res: "kg\u00b7m/s\u00b2 = N", name: "force (newton)", f: "force = mass \u00d7 acceleration" },
+      work: { boxes: ["kg", "m\u00b2", "s\u00b2"], ops: ["\u00d7", "\u00f7"], res: "kg\u00b7m\u00b2/s\u00b2 = J", name: "work (joule)", f: "work = force \u00d7 distance" },
+      area: { boxes: ["m", "m"], ops: ["\u00d7"], res: "m\u00b2", name: "area", f: "area = length \u00d7 width" },
+      volume: { boxes: ["m", "m", "m"], ops: ["\u00d7", "\u00d7"], res: "m\u00b3", name: "volume", f: "volume = length \u00d7 width \u00d7 height" },
+      density: { boxes: ["kg", "m\u00b3"], ops: ["\u00f7"], res: "kg/m\u00b3", name: "density", f: "density = mass \u00f7 volume" }
+    };
+    var btns = $$("#l2-btns button"), formula = $("#l2-formula");
+    function show(key) {
+      var q = Q[key];
+      btns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-q") === key); });
+      var ids = [["#l2-b1", "#l2-t1"], ["#l2-b2", "#l2-t2"], ["#l2-b3", "#l2-t3"]];
+      ids.forEach(function (pair, i) {
+        var vis = i < q.boxes.length;
+        $(pair[0]).style.display = vis ? "" : "none";
+        $(pair[1]).style.display = vis ? "" : "none";
+        if (vis) $(pair[1]).textContent = q.boxes[i];
+      });
+      $("#l2-o1").textContent = q.ops[0] || "";
+      $("#l2-o2").textContent = q.ops[1] || "";
+      $("#l2-o2").style.display = q.ops[1] ? "" : "none";
+      $("#l2-res").textContent = q.res;
+      $("#l2-name").textContent = q.name;
+      formula.textContent = q.f;
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-q")); }); });
+    show("velocity");
+  })();
+
+  /* ---- Lab 3: vernier caliper + micrometer ---- */
+  (function () {
+    var lab = $("#lab3"); if (!lab) return;
+    var PX = 15, X0 = 20;
+    var mainTicks = $("#l3-main-ticks");
+    for (var mm = 0; mm <= 40; mm++) {
+      var h = mm % 10 === 0 ? 20 : (mm % 5 === 0 ? 14 : 8);
+      mainTicks.appendChild(svgEl("line", { x1: X0 + mm * PX, y1: 66, x2: X0 + mm * PX, y2: 66 + h, stroke: "#1d1d1f", "stroke-width": mm % 10 === 0 ? 2 : 1 }));
+      if (mm % 10 === 0) {
+        var t = svgEl("text", { x: X0 + mm * PX, y: 56, "text-anchor": "middle", "font-size": 12, fill: "#1d1d1f" });
+        t.textContent = mm; mainTicks.appendChild(t);
+      }
+    }
+    var vTicks = $("#l3-vernier-ticks");
+    for (var i = 0; i <= 10; i++) {
+      vTicks.appendChild(svgEl("line", { x1: i * 13.5, y1: 56, x2: i * 13.5, y2: 76, stroke: "#1d1d1f", "stroke-width": 1.5 }));
+      var tv = svgEl("text", { x: i * 13.5, y: 108, "text-anchor": "middle", "font-size": 10, fill: "#6e6e73" });
+      tv.textContent = i; vTicks.appendChild(tv);
+    }
+    var alignDot = svgEl("circle", { r: 5, fill: "#d92d20" });
+    vTicks.appendChild(alignDot);
+    var slider = $("#l3-slider"), lenOut = $("#l3-len"), out = $("#l3-out");
+    var vernier = $("#l3-vernier"), obj = $("#l3-object");
+    function render() {
+      var reading = parseFloat(slider.value);
+      var main = Math.floor(reading), k = Math.round((reading - main) * 10);
+      vernier.setAttribute("transform", "translate(" + (X0 + reading * PX) + ",0)");
+      alignDot.setAttribute("cx", k * 13.5); alignDot.setAttribute("cy", 66);
+      obj.setAttribute("x", X0); obj.setAttribute("width", reading * PX);
+      lenOut.textContent = fmt(reading, 1) + " mm";
+      out.textContent = "Main scale: " + main + " mm  +  vernier line " + k + " \u00d7 0.1 mm = " +
+        fmt(reading, 1) + " mm  (line " + k + " is the one that lines up)";
+    }
+    slider.addEventListener("input", render); render();
+
+    /* micrometer */
+    var zBtns = $$("#l3-zero button"), mic = $("#l3-mic"), micOut = $("#l3-mic-out"),
+        micLen = $("#l3-mic-len"), objM = $("#l3-mic-obj"), spindle = $("#l3-mic-spindle"),
+        drum = $("#l3-drum"), ruler = $("#l3-mic-ruler");
+    var zeroErr = 0;
+    for (var m2 = 0; m2 <= 10; m2++) {
+      ruler.appendChild(svgEl("line", { x1: 266 + m2 * 30, y1: 36, x2: 266 + m2 * 30, y2: 44, stroke: "#1d1d1f", "stroke-width": 1.5 }));
+      var tm = svgEl("text", { x: 266 + m2 * 30, y: 30, "text-anchor": "middle", "font-size": 11, fill: "#1d1d1f" });
+      tm.textContent = m2; ruler.appendChild(tm);
+    }
+    for (var d = 0; d <= 50; d++) {
+      drum.appendChild(svgEl("line", { x1: 520 + d * 1.6, y1: 52, x2: 520 + d * 1.6, y2: d % 10 === 0 ? 72 : 64, stroke: "#1d1d1f", "stroke-width": 1 }));
+    }
+    function renderMic() {
+      var r = parseFloat(mic.value);
+      var tip = 266 + r * 30;
+      objM.setAttribute("width", Math.max(0, r * 30));
+      spindle.setAttribute("x", tip); spindle.setAttribute("width", Math.max(0, 520 - tip));
+      var frac = r - Math.floor(r);
+      drum.setAttribute("transform", "translate(" + (-frac * 80) + ",0)");
+      micLen.textContent = fmt(r, 2) + " mm";
+      var corr = r - zeroErr;
+      var note = zeroErr === 0 ? "No zero error — use the reading as it is." :
+        (zeroErr > 0 ? "Positive zero error: subtract 0.03 mm." : "Negative zero error: add 0.04 mm.");
+      micOut.textContent = "Reading " + fmt(r, 2) + " mm, zero error " + (zeroErr > 0 ? "+" : "") + fmt(zeroErr, 2) +
+        " mm \u2192 corrected = " + fmt(corr, 2) + " mm. " + note;
+    }
+    mic.addEventListener("input", renderMic);
+    zBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        zBtns.forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on"); zeroErr = parseFloat(b.getAttribute("data-z")); renderMic();
+      });
+    });
+    renderMic();
+  })();
+
+  /* ---- Lab 4: mass vs weight ---- */
+  (function () {
+    var lab = $("#lab4"); if (!lab) return;
+    var g = 9.8, planet = "Earth";
+    var slider = $("#l4-slider"), massOut = $("#l4-mass"), out = $("#l4-out");
+    var spring = $("#l4-spring"), pointer = $("#l4-pointer"), block = $("#l4-block"),
+        blockT = $("#l4-block-t"), beamM = $("#l4-beam-m");
+    var btns = $$("#l4-planet button");
+    function render() {
+      var m = parseFloat(slider.value), F = m * g;
+      var L = 30 + F * 0.9, top = 25, bottom = top + L;
+      var d = "M150 " + top, x = 150, y = top, up = true;
+      for (var i = 0; i < 8; i++) { x = up ? 132 : 168; y += L / 8; d += " L" + x + " " + Math.round(y); up = !up; }
+      d += " L150 " + Math.round(bottom);
+      spring.setAttribute("d", d);
+      pointer.setAttribute("points", "118," + Math.round(bottom) + " 132," + Math.round(bottom) + " 125," + (Math.round(bottom) + 10));
+      block.setAttribute("y", Math.round(bottom) + 12);
+      blockT.setAttribute("y", Math.round(bottom) + 40);
+      blockT.textContent = fmt(m, 1) + " kg";
+      beamM.setAttribute("width", 20 + m * 2);
+      massOut.textContent = fmt(m, 1) + " kg";
+      out.textContent = "On " + planet + ": Fg = m\u00d7g = " + fmt(m, 1) + " \u00d7 " + g + " = " + fmt(F, 1) +
+        " N.  Mass stays " + fmt(m, 1) + " kg everywhere — only the weight changes.";
+    }
+    slider.addEventListener("input", render);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on"); g = parseFloat(b.getAttribute("data-g")); planet = b.getAttribute("data-name"); render();
+      });
+    });
+    render();
+  })();
+
+  /* ---- Lab 5: error visualizer ---- */
+  (function () {
+    var lab = $("#lab5"); if (!lab) return;
+    var xs = $("#l5-x-slider"), x0s = $("#l5-x0-slider"), out = $("#l5-out");
+    var xOut = $("#l5-x"), x0Out = $("#l5-x0");
+    var ticks = $("#l5-ticks");
+    for (var i = 0; i <= 10; i++) {
+      ticks.appendChild(svgEl("line", { x1: 40 + i * 56, y1: 54, x2: 40 + i * 56, y2: 66, stroke: "#1d1d1f", "stroke-width": 1.5 }));
+      var t = svgEl("text", { x: 40 + i * 56, y: 128, "text-anchor": "middle", "font-size": 11, fill: "#6e6e73" });
+      t.textContent = i; ticks.appendChild(t);
+    }
+    function X(v) { return 40 + v * 56; }
+    function render() {
+      var Xv = parseFloat(xs.value), X0v = parseFloat(x0s.value);
+      var dX = Math.abs(Xv - X0v), r = X0v === 0 ? 0 : dX / X0v * 100;
+      xOut.textContent = fmt(Xv, 2) + " m"; x0Out.textContent = fmt(X0v, 2) + " m";
+      $("#l5-x0m").setAttribute("transform", "translate(" + X(X0v) + ",72)");
+      $("#l5-x0t").setAttribute("x", X(X0v)); $("#l5-x0t").textContent = "X\u2080 = " + fmt(X0v, 2);
+      $("#l5-xm").setAttribute("cx", X(Xv)); $("#l5-xm").setAttribute("cy", 60);
+      $("#l5-xt").setAttribute("x", X(Xv)); $("#l5-xt").textContent = "X = " + fmt(Xv, 2);
+      var a = X(Math.min(Xv, X0v)), b = X(Math.max(Xv, X0v));
+      $("#l5-band").setAttribute("x", X(X0v - dX)); $("#l5-band").setAttribute("width", Math.max(0, 2 * dX * 56));
+      $("#l5-bracket").setAttribute("x1", a); $("#l5-bracket").setAttribute("x2", b);
+      $("#l5-bl").setAttribute("x1", a); $("#l5-bl").setAttribute("x2", a);
+      $("#l5-br").setAttribute("x1", b); $("#l5-br").setAttribute("x2", b);
+      var bl = $("#l5-blabel"); bl.setAttribute("x", (a + b) / 2);
+      bl.textContent = dX > 0.005 ? "\u0394X = " + fmt(dX, 2) : "";
+      out.textContent = "\u0394X = |X \u2212 X\u2080| = |" + fmt(Xv, 2) + " \u2212 " + fmt(X0v, 2) + "| = " + fmt(dX, 2) +
+        " m  \u00b7  r = \u0394X / X\u2080 = " + fmt(r, 2) + "%  \u00b7  written as (" + fmt(X0v, 2) + " \u00b1 " + fmt(dX, 2) + ") m";
+    }
+    xs.addEventListener("input", render); x0s.addEventListener("input", render);
+    $$("#lab5 .seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#lab5 .seg button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        xs.value = b.getAttribute("data-x"); x0s.value = b.getAttribute("data-x0"); render();
+      });
+    });
+    render();
+  })();
+
+  /* ---- Lab 6: uniform vs non-uniform motion + pendulum ---- */
+  (function () {
+    var lab = $("#lab6"); if (!lab) return;
+    var mode = "uniform", running = true, t0 = null, elapsed = 0;
+    var ghosts = $("#l6-ghosts"), dot = $("#l6-dot"), out = $("#l6-out");
+    var rod = $("#l6-rod"), bob = $("#l6-bob"), playBtn = $("#l6-play");
+    function pos(t) { return mode === "uniform" ? 40 + t * 56 : 40 + 5.6 * t * t; }
+    function drawGhosts() {
+      ghosts.innerHTML = "";
+      for (var t = 0; t <= 10; t++) {
+        ghosts.appendChild(svgEl("circle", { cx: pos(t), cy: 70, r: 5, fill: "#d1d1d6" }));
+        var tl = svgEl("text", { x: pos(t), y: 92, "text-anchor": "middle", "font-size": 10, fill: "#6e6e73" });
+        tl.textContent = t + "s"; ghosts.appendChild(tl);
+      }
+    }
+    function frame(ts) {
+      if (!running) return;
+      if (t0 === null) t0 = ts - elapsed;
+      elapsed = ts - t0;
+      var t = (elapsed / 500) % 10;
+      dot.setAttribute("cx", pos(t)); dot.setAttribute("cy", 70);
+      var ang = 0.42 * Math.sin(2 * Math.PI * elapsed / 2000);
+      var bx = 160 + 110 * Math.sin(ang), by = 20 + 110 * Math.cos(ang);
+      rod.setAttribute("x2", bx); rod.setAttribute("y2", by);
+      bob.setAttribute("cx", bx); bob.setAttribute("cy", by);
+      out.textContent = (mode === "uniform" ? "Uniform motion" : "Non-uniform motion") +
+        " — t = " + fmt(t, 1) + " s, position = " + fmt((pos(t) - 40) / 56, 2) +
+        " m along the track (1 s = 1 m here). Pendulum period \u2248 2 s.";
+      requestAnimationFrame(frame);
+    }
+    $$("#l6-mode button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#l6-mode button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on"); mode = b.getAttribute("data-mode"); drawGhosts();
+      });
+    });
+    playBtn.addEventListener("click", function () {
+      running = !running;
+      playBtn.textContent = running ? "Pause" : "Play";
+      if (running) { t0 = null; requestAnimationFrame(frame); }
+    });
+    drawGhosts(); requestAnimationFrame(frame);
+  })();
+
+  /* ---- Lab 7: distance vs displacement ---- */
+  (function () {
+    var lab = $("#lab7"); if (!lab) return;
+    var PTS = [[0, 0, "A", 0], [6, 0, "B", 3], [6, 2, "C", 4], [3, 2, "D", 5.5], [3, 3, "E", 6], [4, 3, "F", 6.5]];
+    var OX = 40, OY = 220, TS = 55;
+    function px(p) { return [OX + p[0] * TS, OY - p[1] * TS]; }
+    var grid = $("#l7-gridlines"), labels = $("#l7-labels");
+    for (var c = 0; c <= 6; c++) grid.appendChild(svgEl("line", { x1: OX + c * TS, y1: OY - 3 * TS, x2: OX + c * TS, y2: OY, stroke: "#e5e5ea", "stroke-width": 1 }));
+    for (var r = 0; r <= 3; r++) grid.appendChild(svgEl("line", { x1: OX, y1: OY - r * TS, x2: OX + 6 * TS, y2: OY - r * TS, stroke: "#e5e5ea", "stroke-width": 1 }));
+    var fullPts = PTS.map(function (p) { var q = px(p); return q[0] + "," + q[1]; }).join(" ");
+    $("#l7-path-full").setAttribute("points", fullPts);
+    PTS.forEach(function (p) {
+      var q = px(p);
+      var t = svgEl("text", { x: q[0] + 12, y: q[1] - 10, "font-size": 14, "font-weight": "bold", fill: "#1d1d1f" });
+      t.textContent = p[2]; labels.appendChild(t);
+      var dotp = svgEl("circle", { cx: q[0], cy: q[1], r: 4, fill: "#1d1d1f" });
+      labels.appendChild(dotp);
+    });
+    var step = 0;
+    var done = $("#l7-path-done"), dot = $("#l7-dot"), disp = $("#l7-disp"), out = $("#l7-out");
+    function render() {
+      var pts = PTS.slice(0, step + 1).map(function (p) { var q = px(p); return q[0] + "," + q[1]; }).join(" ");
+      done.setAttribute("points", pts);
+      var cur = px(PTS[step]), a = px(PTS[0]);
+      dot.setAttribute("cx", cur[0]); dot.setAttribute("cy", cur[1]);
+      disp.setAttribute("x1", a[0]); disp.setAttribute("y1", a[1]);
+      disp.setAttribute("x2", cur[0]); disp.setAttribute("y2", cur[1]);
+      var dx = (PTS[step][0] - PTS[0][0]) * 0.5, dy = (PTS[step][1] - PTS[0][1]) * 0.5;
+      var dis = Math.sqrt(dx * dx + dy * dy);
+      out.textContent = "At " + PTS[step][2] + ": distance travelled = " + fmt(PTS[step][3], 1) +
+        " km  \u00b7  displacement A\u2192" + PTS[step][2] + " = " + fmt(dis, 2) + " km (straight dashed line).";
+      if (step === 5) out.textContent += "  Full path: distance 6.5 km, displacement AF = 2.5 km.";
+    }
+    $("#l7-step").addEventListener("click", function () { if (step < 5) { step++; render(); } });
+    $("#l7-reset").addEventListener("click", function () { step = 0; render(); });
+    render();
+    /* circle */
+    var circOut = $("#l7-circ-out"), arc = $("#l7-arc"), diam = $("#l7-diam"), cdot = $("#l7-cdot");
+    $$("#l7-circle button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#l7-circle button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        var half = b.getAttribute("data-c") === "half";
+        arc.setAttribute("d", half ? "M 90 100 A 70 70 0 0 1 230 100" : "M 90 100 A 70 70 0 1 1 230 100 A 70 70 0 1 1 90 100");
+        diam.style.display = half ? "" : "none";
+        cdot.setAttribute("cx", half ? 230 : 90);
+        circOut.textContent = half
+          ? "Half circle (r = 7 m): distance = \u03c0r = 22 m, displacement = 2r = 14 m."
+          : "Full circle (r = 7 m): distance = 2\u03c0r = 44 m, displacement = 0 m — back at A.";
+      });
+    });
+    circOut.textContent = "Half circle (r = 7 m): distance = \u03c0r = 22 m, displacement = 2r = 14 m.";
+  })();
+
+  /* ---- Lab 8: displacement-time graph ---- */
+  (function () {
+    var lab = $("#lab8"); if (!lab) return;
+    var slider = $("#l8-slider"), vOut = $("#l8-v"), out = $("#l8-out");
+    var grid = $("#l8-grid"), dots = $("#l8-dots");
+    for (var t = 0; t <= 6; t++) {
+      grid.appendChild(svgEl("line", { x1: 50 + t * 90, y1: 260, x2: 50 + t * 90, y2: 20, stroke: "#f5f5f7", "stroke-width": 1 }));
+      var tl = svgEl("text", { x: 50 + t * 90, y: 278, "text-anchor": "middle", "font-size": 11, fill: "#6e6e73" });
+      tl.textContent = t; grid.appendChild(tl);
+    }
+    for (var d = 0; d <= 120; d += 30) {
+      grid.appendChild(svgEl("line", { x1: 50, y1: 260 - d * 2, x2: 600, y2: 260 - d * 2, stroke: "#f5f5f7", "stroke-width": 1 }));
+      var dl = svgEl("text", { x: 44, y: 260 - d * 2 + 4, "text-anchor": "end", "font-size": 11, fill: "#6e6e73" });
+      dl.textContent = d; grid.appendChild(dl);
+    }
+    for (var t2 = 0; t2 <= 6; t2++) {
+      dots.appendChild(svgEl("circle", { cx: 50 + t2 * 90, cy: 260 - 10 * t2 * 2, r: 5, fill: "#1d9e57" }));
+    }
+    function render() {
+      var v = parseFloat(slider.value);
+      vOut.textContent = fmt(v, 1) + " m/s";
+      $("#l8-line").setAttribute("x2", 590); $("#l8-line").setAttribute("y2", 260 - v * 6 * 2);
+      $("#l8-point").setAttribute("cx", 50 + 3 * 90); $("#l8-point").setAttribute("cy", 260 - v * 3 * 2);
+      var pt = $("#l8-pt"); pt.setAttribute("x", 50 + 3 * 90 + 12); pt.setAttribute("y", 260 - v * 3 * 2 - 10);
+      pt.textContent = "t = 3 s, d = " + fmt(v * 3, 1) + " m";
+      out.textContent = "Slope v = \u0394d / \u0394t = " + fmt(v * 6, 1) + " / 6 = " + fmt(v, 1) +
+        " m/s.  At v = 10 m/s the line passes through the athlete's table (10 m every second).";
+    }
+    slider.addEventListener("input", render); render();
+  })();
+
+  /* ---- Lab 9: velocity-time graph ---- */
+  (function () {
+    var lab = $("#lab9"); if (!lab) return;
+    var slider = $("#l9-slider"), aOut = $("#l9-a"), out = $("#l9-out");
+    var grid = $("#l9-grid"), dots = $("#l9-dots");
+    for (var t = 0; t <= 10; t += 2) {
+      grid.appendChild(svgEl("line", { x1: 50 + t * 52, y1: 260, x2: 50 + t * 52, y2: 20, stroke: "#f5f5f7", "stroke-width": 1 }));
+      var tl = svgEl("text", { x: 50 + t * 52, y: 278, "text-anchor": "middle", "font-size": 11, fill: "#6e6e73" });
+      tl.textContent = t; grid.appendChild(tl);
+    }
+    for (var v = 0; v <= 60; v += 15) {
+      grid.appendChild(svgEl("line", { x1: 50, y1: 260 - v * 4, x2: 600, y2: 260 - v * 4, stroke: "#f5f5f7", "stroke-width": 1 }));
+      var vl = svgEl("text", { x: 44, y: 260 - v * 4 + 4, "text-anchor": "end", "font-size": 11, fill: "#6e6e73" });
+      vl.textContent = v; grid.appendChild(vl);
+    }
+    for (var t2 = 0; t2 <= 10; t2 += 2) {
+      dots.appendChild(svgEl("circle", { cx: 50 + t2 * 52, cy: 260 - 5 * t2 * 4, r: 5, fill: "#1d9e57" }));
+    }
+    function render() {
+      var a = parseFloat(slider.value);
+      aOut.textContent = fmt(a, 1) + " m/s\u00b2";
+      var x2 = 570, y2 = 260 - a * 10 * 4;
+      $("#l9-line").setAttribute("x2", x2); $("#l9-line").setAttribute("y2", y2);
+      $("#l9-area").setAttribute("points", "50,260 " + x2 + ",260 " + x2 + "," + y2);
+      $("#l9-point").setAttribute("cx", 50 + 5 * 52); $("#l9-point").setAttribute("cy", 260 - a * 5 * 4);
+      var pt = $("#l9-pt"); pt.setAttribute("x", 50 + 5 * 52 + 12); pt.setAttribute("y", 260 - a * 5 * 4 - 10);
+      pt.textContent = "t = 5 s, v = " + fmt(a * 5, 1) + " m/s";
+      out.textContent = "Slope a = \u0394v / \u0394t = " + fmt(a, 1) + " m/s\u00b2.  Shaded area (displacement in 10 s) = \u00bda\u00d7t\u00b2 = " +
+        fmt(0.5 * a * 100, 1) + " m.  At a = 5 m/s\u00b2 the dots are the book's table (50 m/s at 10 s, area 250 m).";
+    }
+    slider.addEventListener("input", render); render();
+  })();
+
+  /* ---- Lab 10: equations of motion solver ---- */
+  (function () {
+    var lab = $("#lab10"); if (!lab) return;
+    var vi = $("#l10-vi"), a = $("#l10-a"), t = $("#l10-t"), out = $("#l10-out"), car = $("#l10-car");
+    function render() {
+      var VI = parseFloat(vi.value) || 0, A = parseFloat(a.value) || 0, T = parseFloat(t.value) || 0;
+      var vf = VI + A * T, d = VI * T + 0.5 * A * T * T;
+      var x = 30 + Math.max(0, Math.min(d, 350)) / 350 * 560;
+      car.setAttribute("transform", "translate(" + x + ",45)");
+      out.textContent = "vf = vi + at = " + fmt(VI, 2) + " + " + fmt(A, 2) + "\u00d7" + fmt(T, 2) + " = " + fmt(vf, 2) +
+        " m/s   \u00b7   d = vi\u00d7t + \u00bdat\u00b2 = " + fmt(d, 2) + " m" + (d > 350 ? " (past the 350 m track)" : "");
+    }
+    [vi, a, t].forEach(function (el) { el.addEventListener("input", render); });
+    $$("#l10-presets button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        vi.value = b.getAttribute("data-vi"); a.value = b.getAttribute("data-a"); t.value = b.getAttribute("data-t");
+        render();
+      });
+    });
+    render();
+  })();
+
+  /* ---- Lab 11: free fall ---- */
+  (function () {
+    var lab = $("#lab11"); if (!lab) return;
+    var G = 9.8, SCALE = 1.96, GROUND = 260;
+    var mode = "drop", H = 19.6, running = false, t0 = null, elapsed = 0;
+    var slider = $("#l11-slider"), hOut = $("#l11-h"), out = $("#l11-out");
+    var ball = $("#l11-ball"), trail = $("#l11-trail");
+    var marks = $("#l11-marks"), ggrid = $("#l11-ggrid");
+    [0, 24.5, 49, 73.5, 98, 122.5].forEach(function (h) {
+      marks.appendChild(svgEl("line", { x1: 30, y1: GROUND - h * SCALE, x2: 100, y2: GROUND - h * SCALE, stroke: "#d1d1d6", "stroke-width": 1 }));
+      var t = svgEl("text", { x: 104, y: GROUND - h * SCALE + 4, "font-size": 10, fill: "#6e6e73" });
+      t.textContent = h + " m"; marks.appendChild(t);
+    });
+    for (var s = 0; s <= 10; s += 2) {
+      ggrid.appendChild(svgEl("line", { x1: 50 + s * 55, y1: 260, x2: 50 + s * 55, y2: 20, stroke: "#f5f5f7", "stroke-width": 1 }));
+      var tl = svgEl("text", { x: 50 + s * 55, y: 278, "text-anchor": "middle", "font-size": 11, fill: "#6e6e73" });
+      tl.textContent = s + " s"; ggrid.appendChild(tl);
+    }
+    for (var hh = 0; hh <= 120; hh += 30) {
+      ggrid.appendChild(svgEl("line", { x1: 50, y1: 260 - hh * 2, x2: 600, y2: 260 - hh * 2, stroke: "#f5f5f7", "stroke-width": 1 }));
+      var hl = svgEl("text", { x: 44, y: 260 - hh * 2 + 4, "text-anchor": "end", "font-size": 11, fill: "#6e6e73" });
+      hl.textContent = hh; ggrid.appendChild(hl);
+    }
+    function total() { return mode === "drop" ? Math.sqrt(2 * H / G) : 10; }
+    function heightAt(t) { return mode === "drop" ? Math.max(0, H - 0.5 * G * t * t) : Math.max(0, 49 * t - 0.5 * G * t * t); }
+    function velAt(t) { return mode === "drop" ? G * t : 49 - G * t; }
+    function curvePath() {
+      var d = "", T = total();
+      for (var i = 0; i <= 50; i++) {
+        var t = T * i / 50, h = heightAt(t);
+        d += (i === 0 ? "M " : " L ") + fmt(50 + t * 55, 1) + " " + fmt(260 - h * 2, 1);
+      }
+      return d;
+    }
+    function draw(t) {
+      var h = heightAt(t), v = velAt(t), y = GROUND - h * SCALE;
+      ball.setAttribute("cy", y);
+      trail.setAttribute("x1", 170); trail.setAttribute("y1", GROUND - (mode === "drop" ? H : 122.5) * SCALE);
+      trail.setAttribute("x2", 170); trail.setAttribute("y2", y);
+      $("#l11-curve").setAttribute("d", curvePath());
+      var gp = $("#l11-gpoint");
+      gp.setAttribute("cx", 50 + t * 55); gp.setAttribute("cy", 260 - h * 2);
+      var dir = mode === "throw" ? (v > 0 ? " upward" : (v < 0 ? " downward" : "")) : " downward";
+      out.textContent = "t = " + fmt(t, 2) + " s  \u00b7  height = " + fmt(h, 1) + " m  \u00b7  v = " + fmt(Math.abs(v), 1) +
+        " m/s" + dir + " (g = 9.8 m/s\u00b2)" +
+        (mode === "drop"
+          ? "  \u00b7  falls " + fmt(H, 1) + " m in " + fmt(total(), 2) + " s, hitting the ground at " + fmt(G * total(), 1) + " m/s."
+          : "  \u00b7  max height 122.5 m at 5 s; rises 5 s, falls 5 s, returns at 49 m/s.");
+    }
+    function frame(ts) {
+      if (!running) return;
+      if (t0 === null) t0 = ts - elapsed;
+      elapsed = ts - t0;
+      var t = elapsed / 1000;
+      if (t >= total()) { t = total(); running = false; $("#l11-play").textContent = "Play"; }
+      draw(t);
+      if (running) requestAnimationFrame(frame);
+    }
+    $("#l11-play").addEventListener("click", function () {
+      if (running) { running = false; this.textContent = "Play"; return; }
+      if (elapsed / 1000 >= total()) elapsed = 0;
+      running = true; this.textContent = "Pause"; t0 = null; requestAnimationFrame(frame);
+    });
+    $("#l11-reset").addEventListener("click", function () {
+      running = false; elapsed = 0; t0 = null; $("#l11-play").textContent = "Play"; draw(0);
+    });
+    $$("#l11-mode button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#l11-mode button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on"); mode = b.getAttribute("data-mode");
+        slider.disabled = mode !== "drop";
+        running = false; elapsed = 0; t0 = null; $("#l11-play").textContent = "Play"; draw(0);
+      });
+    });
+    slider.addEventListener("input", function () {
+      H = parseFloat(slider.value); hOut.textContent = fmt(H, 1) + " m";
+      running = false; elapsed = 0; t0 = null; $("#l11-play").textContent = "Play"; draw(0);
+    });
+    draw(0);
+  })();
+
+  /* ---- Download this book for offline use ----
+     The book is a single self-contained file (no external resources),
+     so saving the current page HTML is enough to use it offline. */
+  var dlBtn = $("#download-book");
+  if (dlBtn) {
+    dlBtn.addEventListener("click", function () {
+      var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "stem1-physics-2024-interactive.html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      }, 1000);
+    });
+  }
+})();
+</script>
+</body>
+</html>
