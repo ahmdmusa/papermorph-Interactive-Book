@@ -17,3 +17,19 @@ across the centre gap, coloured jumper wires).
 - Display-only example: this file is a finished book, not a template.
 
 Built with the Papermorph engine in this repo.
+
+## Screenshots
+
+### Interactive labs — schematic and breadboard views
+
+![Book cover and lesson navigation](screenshots/01-hero.png)
+
+![LED circuit — schematic view](screenshots/02-led-schematic.png)
+
+![LED circuit — Tinkercad-style breadboard view](screenshots/03-led-breadboard.png)
+
+![OR gate with 74HC32 IC — breadboard view with truth table](screenshots/04-or-gate-breadboard.png)
+
+![2-bit binary with push buttons](screenshots/05-binary-push-buttons.png)
+
+![Field training project — smart equipment room alarm system](screenshots/06-training-project.png)

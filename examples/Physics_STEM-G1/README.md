@@ -13,6 +13,8 @@ Built with the Papermorph engine in this repo.
 
 ## Screenshots
 
+### Interactive labs
+
 ![Book cover and lesson navigation](screenshots/01-hero.png)
 
 ![Vernier caliper and micrometer simulators](screenshots/02-vernier-caliper.png)
@@ -22,3 +24,17 @@ Built with the Papermorph engine in this repo.
 ![Free-fall animation](screenshots/04-free-fall.png)
 
 ![SI prefix explorer](screenshots/05-si-prefix-explorer.png)
+
+![Mass vs weight — spring balance on the Moon](screenshots/06-mass-weight.png)
+
+![Motion animation — track and pendulum](screenshots/07-motion-animation.png)
+
+![Distance vs displacement grid](screenshots/08-distance-displacement.png)
+
+![Velocity–time graph lab](screenshots/09-velocity-time-graph.png)
+
+![Equations of motion solver](screenshots/10-equations-solver.png)
+
+### Quizzes
+
+![Quiz with instant feedback](screenshots/11-quiz.png)
