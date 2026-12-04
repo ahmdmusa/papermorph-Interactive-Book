@@ -8,8 +8,9 @@ Turn **any book** into an **interactive book** — the same kind of book student
 
 | Book | Open it |
 |---|---|
-| **Unit 3 — Digital Systems Essentials: Interactive Theory Book** | [examples/unit-3-theory/](examples/unit-3-theory/) |
-| **Unit 3 — Practical & Training Interactive Book** (11 lab sessions + smart-room alarm project) | [examples/unit-3-practical-training/](examples/unit-3-practical-training/) |
+| **Electronics Basics (STEM G1) — Digital Systems Essentials: Interactive Theory Book** | [examples/Electronics-basics_STEM-G1/](examples/Electronics-basics_STEM-G1/) |
+| **Electronics Practical (STEM G1) — Practical & Training Interactive Book** (11 lab sessions + smart-room alarm project) | [examples/Electronics-practical_STEM-G1/](examples/Electronics-practical_STEM-G1/) |
+| **Physics (STEM G1) — Physical Measurements and Motion** (11 lessons, one interactive figure per lesson) | [examples/Physics_STEM-G1/](examples/Physics_STEM-G1/) |
 | Demo book built from `papermorph/example-book.json` (single file) | [example-book.html](example-book.html) |
 | Same demo book, built as a **full Papermorph book on the real engine** | [books/demo-switch/](books/demo-switch/) |
 
@@ -88,8 +89,9 @@ engine/               # the full upstream Papermorph engine, vendored verbatim (
 books/
   demo-switch/        # the demo book built in Papermorph format (contents + ch01 + lib/)
 examples/              # finished books, display-only (HTML)
-  unit-3-theory/                  # Unit 3 — theory book
-  unit-3-practical-training/      # Unit 3 — practical + training book
+  Electronics-basics_STEM-G1/     # Electronics Basics (STEM G1) — theory book
+  Electronics-practical_STEM-G1/  # Electronics Practical (STEM G1) — practical + training book
+  Physics_STEM-G1/                # Physics (STEM G1) — measurements & motion book
 docs/
   how-to-make-your-own-book.md    # step-by-step guide for students
   book-json-reference.md          # every field, with examples
