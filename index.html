@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Book: a builder on the Papermorph engine</title>
+<meta name="description" content="Turn any book into a single-file interactive book that works fully offline. Built on Papermorph.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #fbfbfd; color: #1d1d1f; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 20px 72px; }
+  h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
+  .lede { margin-top: 18px; font-size: clamp(17px, 2.6vw, 20px); color: #424245; max-width: 42em; }
+  .lede a, .make a, details a { color: #0066cc; text-decoration: none; }
+  .lede a:hover, .make a:hover, details a:hover { text-decoration: underline; }
+  h2 { margin-top: 52px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .cards { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    display: block; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px;
+    padding: 22px; color: inherit; text-decoration: none;
+    transition: box-shadow .18s ease, transform .18s ease;
+  }
+  .card:hover, .card:focus-visible { box-shadow: 0 8px 28px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .card .tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6e6e73; }
+  .card h3 { margin-top: 8px; font-size: 19px; font-weight: 650; line-height: 1.3; }
+  .card p { margin-top: 8px; font-size: 15px; color: #424245; }
+  .card .open { margin-top: 16px; font-size: 15px; font-weight: 600; color: #0066cc; }
+  .make { margin-top: 52px; font-size: 17px; color: #424245; max-width: 42em; }
+  .make strong { color: #1d1d1f; }
+  details { margin-top: 28px; border-top: 1px solid #e8e8ed; padding-top: 18px; }
+  summary { cursor: pointer; font-size: 15px; font-weight: 600; color: #424245; }
+  details .body { margin-top: 12px; font-size: 15px; color: #424245; max-width: 42em; }
+  details .body p + p { margin-top: 10px; }
+  footer { margin-top: 56px; font-size: 13px; color: #86868b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Interactive Book: a builder on the Papermorph engine</h1>
+  <p class="lede">Built on <a href="https://github.com/DozenTwelve/Papermorph">Papermorph</a> — this is an independent builder on the Papermorph engine, not the official Papermorph project. Write a book once as a simple <code>book.json</code>, run one command, and get one single HTML file that works fully offline, on a phone, with no internet needed.</p>
+
+  <h2>Example books</h2>
+  <div class="cards">
+    <a class="card" href="examples/Electronics-basics_STEM-G1/">
+      <span class="tag">Electronics Basics · STEM G1</span>
+      <h3>Digital Systems Essentials: Interactive Theory Book</h3>
+      <p>Logic gates, number systems and digital essentials with hands-on labs and quizzes.</p>
+      <div class="open">Open the book →</div>
+    </a>
+    <a class="card" href="examples/Electronics-practical_STEM-G1/">
+      <span class="tag">Electronics Practical · STEM G1</span>
+      <h3>Practical &amp; Training Interactive Book</h3>
+      <p>11 lab sessions plus a smart-room alarm project, with breadboard-style experiments.</p>
+      <div class="open">Open the book →</div>
+    </a>
+    <a class="card" href="examples/Physics_STEM-G1/">
+      <span class="tag">Physics · STEM G1</span>
+      <h3>Physical Measurements and Motion</h3>
+      <p>11 lessons, one interactive figure per lesson.</p>
+      <div class="open">Open the book →</div>
+    </a>
+    <a class="card" href="example-book.html">
+      <span class="tag">Demo</span>
+      <h3>Demo book</h3>
+      <p>A small book built from <code>papermorph/example-book.json</code> as a single file — the fastest way to see the format.</p>
+      <div class="open">Open the demo →</div>
+    </a>
+  </div>
+
+  <p class="make"><strong>Make your own:</strong> copy the example, edit it, run the builder — no install, Python 3 only. Full guide in the <a href="https://github.com/ahmdmusa/papermorph-Interactive-Book#readme">GitHub repo README</a>. Every build first runs automatic verification of the book's numbers, formulas and quiz integrity, so a wrong result stops the build instead of reaching students.</p>
+
+  <details>
+    <summary>شرح بسيط بالعربي</summary>
+    <div class="body" dir="rtl" lang="ar">
+      <p>دي أداة بتحول أي كتاب لملف HTML واحد تفاعلي يشتغل من غير إنترنت خالص، على الموبايل أو اللابتوب. الكتب اللي فوق أمثلة جاهزة تقدر تفتحها وتجربها على طول.</p>
+      <p>عشان تعمل كتابك: انسخ المثال، عدّل عليه، وشغّل أداة البناء. قبل ما الكتاب يطلع، الأداة بتراجع الأرقام والمعادلات وإجابات الأسئلة تلقائيًا، ولو في غلطة البناء بيقف وبيقولك مكانها.</p>
+    </div>
+  </details>
+
+  <footer>Single-file offline books for classrooms with poor connectivity.</footer>
+</main>
+</body>
+</html>

@@ -28,7 +28,7 @@ The Unit 3 books are finished, display-only examples — open the HTML to view t
 
 ![LED circuit on a Tinkercad-style breadboard](examples/Electronics-practical_STEM-G1/screenshots/03-led-breadboard.png)
 
-If GitHub Pages is enabled on this repo, the same examples open at `https://ahmdmusa.github.io/papermorph/`.
+The examples are live on GitHub Pages at `https://ahmdmusa.github.io/papermorph-Interactive-Book/`.
 
 ## Make your own book in 3 steps
 
