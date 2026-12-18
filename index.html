@@ -21,9 +21,24 @@
   .cards { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .card {
     display: block; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px;
-    padding: 22px; color: inherit; text-decoration: none;
+    padding: 22px; color: inherit; text-decoration: none; overflow: hidden;
     transition: box-shadow .18s ease, transform .18s ease;
   }
+  .card img.hero {
+    display: block; width: calc(100% + 44px); max-width: none; height: 170px;
+    object-fit: cover; object-position: top; margin: -22px -22px 18px;
+    border-bottom: 1px solid #e8e8ed; background: #f5f5f7;
+  }
+  .labs { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .lab {
+    display: block; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px;
+    overflow: hidden; color: inherit; text-decoration: none;
+    transition: box-shadow .18s ease, transform .18s ease;
+  }
+  .lab:hover, .lab:focus-visible { box-shadow: 0 8px 28px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .lab img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: top; background: #f5f5f7; }
+  .lab figcaption { padding: 14px 18px 18px; font-size: 15px; color: #424245; }
+  .lab figcaption strong { color: #1d1d1f; }
   .card:hover, .card:focus-visible { box-shadow: 0 8px 28px rgba(0,0,0,.08); transform: translateY(-2px); }
   .card .tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6e6e73; }
   .card h3 { margin-top: 8px; font-size: 19px; font-weight: 650; line-height: 1.3; }
@@ -46,18 +61,21 @@
   <h2>Example books</h2>
   <div class="cards">
     <a class="card" href="examples/Electronics-basics_STEM-G1/">
+      <img class="hero" src="examples/Electronics-basics_STEM-G1/screenshots/01-hero.png" alt="Opening screen of the Electronics Basics interactive theory book" loading="lazy">
       <span class="tag">Electronics Basics · STEM G1</span>
       <h3>Digital Systems Essentials: Interactive Theory Book</h3>
       <p>Logic gates, number systems and digital essentials with hands-on labs and quizzes.</p>
       <div class="open">Open the book →</div>
     </a>
     <a class="card" href="examples/Electronics-practical_STEM-G1/">
+      <img class="hero" src="examples/Electronics-practical_STEM-G1/screenshots/01-hero.png" alt="Opening screen of the Electronics Practical interactive book" loading="lazy">
       <span class="tag">Electronics Practical · STEM G1</span>
       <h3>Practical &amp; Training Interactive Book</h3>
       <p>11 lab sessions plus a smart-room alarm project, with breadboard-style experiments.</p>
       <div class="open">Open the book →</div>
     </a>
     <a class="card" href="examples/Physics_STEM-G1/">
+      <img class="hero" src="examples/Physics_STEM-G1/screenshots/01-hero.png" alt="Opening screen of the Physics interactive book" loading="lazy">
       <span class="tag">Physics · STEM G1</span>
       <h3>Physical Measurements and Motion</h3>
       <p>11 lessons, one interactive figure per lesson.</p>
@@ -68,6 +86,52 @@
       <h3>Demo book</h3>
       <p>A small book built from <code>papermorph/example-book.json</code> as a single file — the fastest way to see the format.</p>
       <div class="open">Open the demo →</div>
+    </a>
+  </div>
+
+  <h2>Labs inside</h2>
+  <div class="labs">
+    <a class="lab" href="examples/Electronics-practical_STEM-G1/">
+      <figure>
+        <img src="examples/Electronics-practical_STEM-G1/screenshots/04-or-gate-breadboard.png" alt="OR gate wired on a Tinkercad-style breadboard" loading="lazy">
+        <figcaption><strong>OR gate on a breadboard.</strong> Wire it on a Tinkercad-style breadboard and watch the truth table update live.</figcaption>
+      </figure>
+    </a>
+    <a class="lab" href="examples/Electronics-basics_STEM-G1/">
+      <figure>
+        <img src="examples/Electronics-basics_STEM-G1/screenshots/02-ohms-law.png" alt="Ohm's law lab with voltage and resistance sliders" loading="lazy">
+        <figcaption><strong>Ohm's law sliders.</strong> Move voltage and resistance and see current and power change.</figcaption>
+      </figure>
+    </a>
+    <a class="lab" href="examples/Electronics-basics_STEM-G1/">
+      <figure>
+        <img src="examples/Electronics-basics_STEM-G1/screenshots/04-gate-simulator.png" alt="Logic gate simulator with inputs and output LED" loading="lazy">
+        <figcaption><strong>Logic gate simulator.</strong> Tap the inputs, try every combination, read the output.</figcaption>
+      </figure>
+    </a>
+    <a class="lab" href="examples/Electronics-basics_STEM-G1/">
+      <figure>
+        <img src="examples/Electronics-basics_STEM-G1/screenshots/05-binary-converter.png" alt="Binary and number-system converter" loading="lazy">
+        <figcaption><strong>Number-system converter.</strong> Convert between binary, decimal and hex interactively.</figcaption>
+      </figure>
+    </a>
+    <a class="lab" href="examples/Electronics-practical_STEM-G1/">
+      <figure>
+        <img src="examples/Electronics-practical_STEM-G1/screenshots/03-led-breadboard.png" alt="LED circuit built on a breadboard" loading="lazy">
+        <figcaption><strong>LED on a breadboard.</strong> The first practical circuit, built step by step on a breadboard.</figcaption>
+      </figure>
+    </a>
+    <a class="lab" href="examples/Physics_STEM-G1/">
+      <figure>
+        <img src="examples/Physics_STEM-G1/screenshots/04-free-fall.png" alt="Free-fall animation from the Physics book" loading="lazy">
+        <figcaption><strong>Free-fall animation.</strong> Watch objects fall and connect the motion to the equations.</figcaption>
+      </figure>
+    </a>
+    <a class="lab" href="examples/Physics_STEM-G1/">
+      <figure>
+        <img src="examples/Physics_STEM-G1/screenshots/06-mass-weight.png" alt="Mass versus weight on a spring balance" loading="lazy">
+        <figcaption><strong>Mass vs weight.</strong> A spring balance shows why mass and weight are not the same.</figcaption>
+      </figure>
     </a>
   </div>
 
