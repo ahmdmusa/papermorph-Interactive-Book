@@ -67,3 +67,25 @@ All keys optional, composable in one section:
   ]
 }
 ```
+
+## Verification (automatic, before build)
+
+`build.py` verifies the book before building and aborts on errors
+(`--no-verify` skips it, `--strict` also aborts on warnings). Run it alone
+with `python3 papermorph/verify.py book.json [--strict]`. It checks:
+
+- structure (title, lessons, section/quiz shapes; unknown section keys warn)
+- quiz integrity (≥2 options, `correct` in range, no duplicate options,
+  missing `explain` warns)
+- table rows matching the header count, valid `lab_gate` gate names
+- arithmetic claims written in the text — any `a op b = c`
+  (`+ - * / x × ÷`) in body/arabic/alert/table/quiz text is recomputed,
+  allowing rounding to the precision written (`1 / 3 = 0.33` passes)
+
+For anything the text scan cannot see, a section or quiz item may carry
+explicit checks, evaluated safely (arithmetic only, plus `pi`/`e`):
+
+```json
+"checks": [ { "expr": "5 / 1000", "expect": 0.005 },
+            { "expr": "2 ** 8", "expect": 256, "tol": 0 } ]
+```

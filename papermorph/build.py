@@ -5,6 +5,11 @@ Usage:
     python3 build.py my-book.json            # writes my-book.html next to it
     python3 build.py my-book.json out.html   # writes out.html
 
+The book is verified before building (structure, quiz integrity, tables,
+labs, arithmetic claims in the text, explicit "checks" — see verify.py).
+Errors abort the build; warnings are printed and the build continues.
+Flags: --no-verify skips verification, --strict makes warnings abort too.
+
 The book.json format (see papermorph/example-book.json and
 docs/book-json-reference.md):
     title, subtitle, author, lessons[] with sections[].
@@ -205,19 +210,39 @@ def build(book):
 """
 
 
+def _load_verify():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("papermorph_verify", HERE / "verify.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main(argv):
-    if len(argv) < 2:
-        print("Usage: python3 build.py book.json [output.html]", file=sys.stderr)
+    flags = {"--no-verify", "--strict"}
+    args = [a for a in argv[1:] if a not in flags]
+    if not args:
+        print("Usage: python3 build.py book.json [output.html] [--no-verify] [--strict]",
+              file=sys.stderr)
         print("       python3 build.py book.json --papermorph outdir/", file=sys.stderr)
         return 2
-    src = Path(argv[1])
+    src = Path(args[0])
     book = json.loads(src.read_text(encoding="utf-8"))
-    if "--papermorph" in argv:
-        outdir = Path(argv[argv.index("--papermorph") + 1])
+    if "--no-verify" not in argv:
+        verify = _load_verify()
+        errors, warnings = verify.verify_book(book)
+        if errors or warnings:
+            print(verify.format_report(errors, warnings, src.name), file=sys.stderr)
+        if errors or ("--strict" in argv and warnings):
+            print("Build aborted: fix the verification problems above "
+                  "(or pass --no-verify to skip).", file=sys.stderr)
+            return 1
+    if "--papermorph" in args:
+        outdir = Path(args[args.index("--papermorph") + 1])
         pm_build(book, outdir)
         print(f"Wrote Papermorph book to {outdir}/ ({len(book.get('lessons', []))} chapters)")
         return 0
-    out = Path(argv[2]) if len(argv) > 2 else src.with_suffix(".html")
+    out = Path(args[1]) if len(args) > 1 else src.with_suffix(".html")
     out.write_text(build(book), encoding="utf-8")
     print(f"Wrote {out} ({out.stat().st_size // 1024} KB, {len(book.get('lessons', []))} lessons)")
     return 0
