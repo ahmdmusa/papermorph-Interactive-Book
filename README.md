@@ -1,6 +1,6 @@
-# Papermorph — Interactive Book
+# Interactive Book: a builder on the Papermorph engine
 
-Turn **any book** into an **interactive book** — the same kind of book students actually open on their phones: clean bright-white Apple-style design, Arabic explanations in collapsible dropdowns, hands-on labs (logic-gate simulators, Ohm's-law calculator, number-system converter), quizzes with instant feedback, and a searchable glossary. One single `.html` file, works fully offline.
+Built on [Papermorph](https://github.com/DozenTwelve/Papermorph) — this is an independent builder on the Papermorph engine, not the official Papermorph project. Turn **any book** into an **interactive book** — the same kind of book students actually open on their phones: clean bright-white Apple-style design, Arabic explanations in collapsible dropdowns, hands-on labs (logic-gate simulators, Ohm's-law calculator, number-system converter), quizzes with instant feedback, and a searchable glossary. One single `.html` file, works fully offline.
 
 > Papermorph = "paper that morphs". Write your book once as a simple `book.json`, run one command, get an interactive book.
 
