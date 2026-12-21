@@ -12,38 +12,38 @@
     background: #fbfbfd; color: #1d1d1f; line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 880px; margin: 0 auto; padding: 56px 20px 72px; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 24px 72px; }
   h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
   .lede { margin-top: 18px; font-size: clamp(17px, 2.6vw, 20px); color: #424245; max-width: 42em; }
   .lede a, .make a, details a { color: #0066cc; text-decoration: none; }
   .lede a:hover, .make a:hover, details a:hover { text-decoration: underline; }
   h2 { margin-top: 52px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
-  .cards { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .cards { margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .card {
-    display: block; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px;
+    display: flex; flex-direction: column; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px;
     padding: 22px; color: inherit; text-decoration: none; overflow: hidden;
     transition: box-shadow .18s ease, transform .18s ease;
   }
   .card img.hero {
-    display: block; width: calc(100% + 44px); max-width: none; height: 170px;
-    object-fit: cover; object-position: top; margin: -22px -22px 18px;
+    display: block; width: calc(100% + 44px); max-width: none; aspect-ratio: 16 / 9; height: auto;
+    object-fit: contain; object-position: center; margin: -22px -22px 18px;
     border-bottom: 1px solid #e8e8ed; background: #f5f5f7;
   }
-  .labs { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .labs { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .lab {
     display: block; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px;
     overflow: hidden; color: inherit; text-decoration: none;
     transition: box-shadow .18s ease, transform .18s ease;
   }
   .lab:hover, .lab:focus-visible { box-shadow: 0 8px 28px rgba(0,0,0,.08); transform: translateY(-2px); }
-  .lab img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: top; background: #f5f5f7; }
+  .lab img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center top; background: #f5f5f7; }
   .lab figcaption { padding: 14px 18px 18px; font-size: 15px; color: #424245; }
   .lab figcaption strong { color: #1d1d1f; }
   .card:hover, .card:focus-visible { box-shadow: 0 8px 28px rgba(0,0,0,.08); transform: translateY(-2px); }
   .card .tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6e6e73; }
   .card h3 { margin-top: 8px; font-size: 19px; font-weight: 650; line-height: 1.3; }
   .card p { margin-top: 8px; font-size: 15px; color: #424245; }
-  .card .open { margin-top: 16px; font-size: 15px; font-weight: 600; color: #0066cc; }
+  .card .open { margin-top: auto; padding-top: 16px; font-size: 15px; font-weight: 600; color: #0066cc; }
   .make { margin-top: 52px; font-size: 17px; color: #424245; max-width: 42em; }
   .make strong { color: #1d1d1f; }
   details { margin-top: 28px; border-top: 1px solid #e8e8ed; padding-top: 18px; }
@@ -51,12 +51,26 @@
   details .body { margin-top: 12px; font-size: 15px; color: #424245; max-width: 42em; }
   details .body p + p { margin-top: 10px; }
   footer { margin-top: 56px; font-size: 13px; color: #86868b; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; background: #f5f5f7; border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+  .thanks { margin-top: 22px; background: #f5f5f7; border: 1px solid #e8e8ed; border-radius: 14px; padding: 14px 18px; font-size: 15px; color: #424245; max-width: 42em; }
+  .thanks a { color: #0066cc; text-decoration: none; }
+  .thanks a:hover { text-decoration: underline; }
+  @media (max-width: 720px) {
+    main { padding: 36px 16px 56px; }
+    h1 { font-size: 32px; }
+    h2 { margin-top: 40px; font-size: 22px; }
+    .cards, .labs { grid-template-columns: 1fr; gap: 14px; }
+    .card { padding: 18px; }
+    .card img.hero { width: calc(100% + 36px); margin: -18px -18px 16px; aspect-ratio: 16 / 10; }
+    .lab img { aspect-ratio: 16 / 10; }
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>Interactive Book: a builder on the Papermorph engine</h1>
   <p class="lede">Built on <a href="https://github.com/DozenTwelve/Papermorph">Papermorph</a> — this is an independent builder on the Papermorph engine, not the official Papermorph project. Write a book once as a simple <code>book.json</code>, run one command, and get one single HTML file that works fully offline, on a phone, with no internet needed.</p>
+  <p class="thanks">Thank you to the <a href="https://github.com/DozenTwelve/Papermorph">Papermorph</a> team for listing this project under “Built on Papermorph” in their README. It means a lot to see a builder made for classrooms with poor connectivity recognised upstream.</p>
 
   <h2>Example books</h2>
   <div class="cards">
@@ -68,7 +82,7 @@
       <div class="open">Open the book →</div>
     </a>
     <a class="card" href="examples/Electronics-practical_STEM-G1/">
-      <img class="hero" src="examples/Electronics-practical_STEM-G1/screenshots/01-hero.png" alt="Opening screen of the Electronics Practical interactive book" loading="lazy">
+      <img class="hero" src="examples/Electronics-practical_STEM-G1/screenshots/03-led-breadboard.png" alt="LED circuit on a breadboard in the Electronics Practical interactive book" loading="lazy">
       <span class="tag">Electronics Practical · STEM G1</span>
       <h3>Practical &amp; Training Interactive Book</h3>
       <p>11 lab sessions plus a smart-room alarm project, with breadboard-style experiments.</p>

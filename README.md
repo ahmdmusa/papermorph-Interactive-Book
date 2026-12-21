@@ -4,6 +4,8 @@ Built on [Papermorph](https://github.com/DozenTwelve/Papermorph) — this is an 
 
 > Papermorph = "paper that morphs". Write your book once as a simple `book.json`, run one command, get an interactive book.
 
+Thank you to the [Papermorph](https://github.com/DozenTwelve/Papermorph) team for listing this project under "Built on Papermorph" in their README. This builder started because my students needed books that work offline on a phone, and it means a lot to see that recognised upstream. The single-file route stays here, independent, and I will keep it verified and working.
+
 ## Live examples
 
 | Book | Open it |
