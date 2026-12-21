@@ -210,7 +210,7 @@ respond immediately and visibly.
 | Full engine | `build.py book.json --papermorph books/<slug>` | Contents page + `lib/` engine copy + one `chNN/` chapter per lesson, on the real Papermorph engine | Animated lessons, beats, quick checks in the picture |
 
 The engine is vendored in `engine/` (upstream Papermorph, MIT, pinned to
-`engine-v2.16` — see `engine/README.md`). Never edit it by hand; a book's
+`engine-v2.17` — see `engine/README.md`). Never edit it by hand; a book's
 own settings live in its own `lib/book.css`.
 
 ## 10. Checklist before you call a book done

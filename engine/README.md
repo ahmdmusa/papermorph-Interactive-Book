@@ -4,9 +4,11 @@ These files are copied **verbatim, unmodified**, from the Papermorph project:
 
 - **Source:** https://github.com/DozenTwelve/Papermorph — folder `engine/` at `main`
   (the engine is versioned by tags `engine-v2`, `engine-v2.1`, …; the
-  compatible release named by the skill is currently `engine-v2.16`).
-  **Pinned:** on 3 Dec 2026 the `engine-v2.16` tag was verified byte-identical
-  (sha256) to `main` for every file here, so this vendoring is `engine-v2.16`.
+  compatible release named by the skill is currently `engine-v2.17`).
+  **Pinned:** re-synced verbatim from the `engine-v2.17` tag on 21 Dec 2026
+  (quiz band card fix, upstream PR #66; only `engine.css` changed vs v2.16,
+  every other file verified byte-identical to the tag), so this vendoring
+  is `engine-v2.17`.
 - **License:** MIT — see `LICENSE-UPSTREAM` in this folder (copyright
   (c) 2026 TedKaczynski). The MIT license allows copying, modifying and
   redistributing, provided the copyright and permission notices are kept.

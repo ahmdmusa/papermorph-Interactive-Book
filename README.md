@@ -54,7 +54,7 @@ No install, no dependencies — Python 3 only. Full guide: [docs/how-to-make-you
 
 ## The engine
 
-This repo is a **modified clone of Papermorph** ([DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph), MIT) with the **full engine** vendored in [`engine/`](engine/) — the real player: 1600×900 SVG stage, beats timeline, drawing API, question types (`choice`, `blanks`, `tap`, `grid`, …), player bar, captions, progress. It is pinned to upstream `engine-v2.16` (verified byte-identical to `main` on 3 Dec 2026); see [`engine/README.md`](engine/README.md) for attribution and the "never edit by hand" rule.
+This repo is a **modified clone of Papermorph** ([DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph), MIT) with the **full engine** vendored in [`engine/`](engine/) — the real player: 1600×900 SVG stage, beats timeline, drawing API, question types (`choice`, `blanks`, `tap`, `grid`, …), player bar, captions, progress. It is pinned to upstream `engine-v2.17` (re-synced verbatim from the `engine-v2.17` tag on 21 Dec 2026; quiz band card fix, upstream PR #66); see [`engine/README.md`](engine/README.md) for attribution and the "never edit by hand" rule.
 
 Two ways to build on it:
 
